@@ -1,0 +1,20 @@
+Mouse Nudge 3.9 Beta 3
+A little nudge goes a long way.
+
+Mouse Nudge is a free experimental Windows pointer assistant. It learns frequent click locations in programs you enable. Highlight previews likely destinations. Magnetic gently moves the pointer toward them. Teleport makes a larger jump. You always click for yourself.
+
+Download Mouse-Nudge-3.9-beta3-Windows.zip. Extract the entire folder and open Mouse Nudge.exe. Keep the _internal folder in place. This build is unsigned.
+
+Try Practice first. Select Magnetic, click Load demo, then click Start and move toward A. Shift temporarily bypasses assistance. Esc pauses it. Closing the app stops it.
+
+New in this beta
+The builder locates Tcl/Tk in the base Python installation before checking the temporary Windows build environment. It checks that the packaged interface opens before creating the ZIP. Existing local profiles carry over. Close the previous version first. The pause threshold defaults to 300 ms and can be adjusted on the Practice tab.
+
+Known limitations
+Layouts are learned by location. A changed toolbar or browser tab can lead to an incorrect prediction. Check the pointer before clicking. Exclude sensitive programs, games and precision tools. Pauses are guesses about intent. Net pixels estimate progress toward a click or pause and do not measure actual time saved.
+
+Privacy
+Click clusters, program names, layouts and counters stay locally in the unencrypted MouseLeap profile under %LOCALAPPDATA%. The app does not record typed text or screenshots. Trail paths stay in memory. Desktop apps start disabled each time.
+
+Feedback
+Which app, Windows version, mouse or trackpad, magnetic strength and pause setting did you use? When did you have to correct a nudge? Please leave out personal information and local data files.

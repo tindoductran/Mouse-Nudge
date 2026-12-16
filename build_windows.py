@@ -4,7 +4,7 @@ import os,json,traceback
 import hashlib, subprocess, sys, tempfile, zipfile, shutil
 ROOT = Path(__file__).resolve().parent
 NAME = 'Mouse Nudge'
-STEM = 'Mouse-Nudge-3.9-beta3-Windows'
+STEM = 'Mouse-Nudge-3.9-beta6-Windows'
 
 def package(folder, out):
     if not (folder / (NAME+'.exe')).is_file() or not (folder/'_internal').is_dir():

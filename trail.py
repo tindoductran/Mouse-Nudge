@@ -107,3 +107,19 @@ def strokes(points):
         shape=[(x-r,y),(x,y-r),(x+r,y),(x,y+r),(x-r,y)]
         yield shape,INK,5
         yield shape,color,2
+
+def counter(points,width):
+    """Draw the assisted segment count with the same strokes on Tk and Windows."""
+    count=sum(bool(kind) for _,kind in points)
+    if not count:return
+    digits=('abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg')
+    edges=((0,0,7,0),(7,0,7,6),(7,6,7,12),(0,12,7,12),(0,6,0,12),(0,0,0,6),(0,6,7,6))
+    x,y=points[-1][0]
+    size=len(str(count))*12
+    x=x+16 if x+size+20<width else x-size-16
+    y=y-25 if y>32 else y+14
+    for color,weight in [(INK,6),(WHITE,2)]:
+        for k,digit in enumerate(str(count)):
+            for id in digits[int(digit)]:
+                a,b,c,d=edges[ord(id)-97]
+                yield [(x+k*12+a,y+b),(x+k*12+c,y+d)],color,weight

@@ -1,4 +1,4 @@
-Mouse Nudge 3.9 Beta 3  |  Experimental pointing assistant
+Mouse Nudge 3.9 Beta 6  |  Experimental pointing assistant
 
 GET STARTED
 Extract the complete ZIP. Close older copies before starting.
@@ -14,14 +14,49 @@ On other systems with Python and Tk, python3 MouseNudge.py opens practice only.
 
 BUILDING THE WINDOWS EDITION
 Use Build Windows ZIP.cmd in the extracted Python edition. Wait for
-"Startup check passed." Open Release and extract the new beta3 Windows
+"Startup check passed." Open Release and extract the new beta6 Windows
 ZIP into a fresh folder. Keep the EXE and _internal folder together.
 If the build stops, check Build-log.txt. The log can include local folder
 names. Review it before sharing. If Tk itself fails to open, repair your
 Python installation with Tcl/Tk enabled, then rebuild.
 
+LAST CLICK
+Example: You 80% (400 px) / Assisted 20% (100 px) / Total 500 px.
+The floating stats panel shows the most recent moving click in enabled
+desktop apps. The main window shows the selected layout or Practice.
+A stationary click leaves the last moving result visible. These values
+stay in memory only and work with the path drawing turned off.
+
+Distance follows the sampled cursor route since the previous click,
+a three-second rest or the start of tracking. Turning and backtracking
+count. Every confirmed assist counts, even when it was unhelpful.
+The percentages measure cursor travel, not physical hand motion or time
+saved. Use Net saved px to judge whether assistance helped.
+
+COMBINED MODE (DEFAULT)
+A Magnetic nudge starts the approach when eligible. Smaller power steering
+boosts continue while you aim toward the group. When it narrows, another
+Magnetic nudge can take priority. No two assists fire on the same sample.
+Both use one strength slider and share the steering sweep limit below.
+The white number beside a click counts all assisted segments in its path.
+Tiny nudges still use green, coral or gold according to their effect.
+Select either individual mode from Assistance to compare.
+
+POWER STEERING
+Magnetic + Power steering starts selected at 50%. Choose Power steering to try ongoing
+assistance toward the same predicted spot or group, including a smaller
+group as the forecast narrows. Compare the two modes on the practice board.
+Click Start before each sweep to begin a fresh trail.
+
+The boost uses forward hand travel, direction and speed. At 50% a well
+aligned 20 px of hand movement can earn about 10 extra pixels. Credit is
+bounded and the boost tapers near the goal. It requires fresh movement
+and a clear prediction. No three-step limit applies in this mode.
+The sweep budget is 208 px at 32% and 325 px at 50%. Zero disables boost.
+Watch net saved pixels and coral arrows as well as the green sections.
+
 FIRST RUN
-Try Practice first. Pick Magnetic at 32%, click Load demo, click Start,
+Try Practice first. Keep the combined mode at 50%, click Load demo, click Start,
 then move toward A and click. Press Esc to pause. Hold Shift to bypass.
 If upgrading, the existing MouseLeap folder is reused. Your previous
 history and exclusions carry over. Do not run two versions together.
@@ -36,7 +71,7 @@ Check Enable all apps to learn click locations in eligible foreground
 programs, including ones opened later. Mouse Nudge skips its own process,
 unidentified programs and selected Windows system programs. Uncheck to
 return to individual selections. Disable all apps clears session access.
-Each launch starts with desktop access off. Choose Magnetic for assistance.
+Each launch starts with desktop access off. Choose Highlight for preview only.
 
 CLICK PATHS
 Show path after click starts on. In Magnetic, load the practice demo,
@@ -76,7 +111,7 @@ Nudges counts pointer assists. Hits shows correct / evaluated predictions.
 Practice is excluded. Pausing stops learning and assistance.
 
 Clear Show target ring to hide the predicted oval without changing the
-assistance mode. In Magnetic or Teleport, the pointer can still move.
+assistance mode. In Magnetic, Power steering or Teleport, the pointer can still move.
 Highlight still evaluates predictions but never moves the pointer.
 Use Esc to pause. To turn off all display aids while continuing to work,
 clear Show target ring and Show path after click, choose Hidden, then minimize the main window.
@@ -109,7 +144,7 @@ These are estimated locations. Mouse Nudge cannot identify or follow actual
 tabs if they change position. Use Shift to bypass, Esc to pause.
 
 SETTINGS
-Magnetic strength ranges from 0 to 90%. The slider affects Magnetic only.
+Magnetic strength ranges from 0 to 90%. Power steering uses the same slider for its boost.
 Zero gives a highlight without a nudge. The percentage is the maximum share
 of the distance to the near edge of a group, or to an individual spot.
 The sweep cap grows from 105 px at 32% to 295 px at 90%. Nudges taper for short
@@ -136,8 +171,8 @@ remote input, or drawing modes without a mouse button held.
 
 Repeat ordinary left-clicks at a few fixed spots. Clicks are clustered within
 19 pixels, so very close controls may blend. Two nearby clicks qualify a group or spot.
-At launch only Highlight is active, with no external program enabled.
-To allow movement, return to Mouse Nudge and select Magnetic or Teleport.
+Combined mode starts selected. No desktop program is enabled at launch.
+Choose Highlight to prevent pointer movement before enabling apps.
 The mode and threshold apply to all enabled apps. Shift bypasses while held.
 Esc pauses until Resume. Escape still reaches your active app. Disable all
 apps clears permissions. Quit by closing Mouse Nudge.

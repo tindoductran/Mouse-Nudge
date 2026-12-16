@@ -192,20 +192,57 @@ def predict(m,samples,previous=None,minimum=2,regions=None):
     score,spot=choices[0]
     return spot,score,score-(choices[1][0] if len(choices)>1 else 0),speed
 
+def magnet(p,dx,dy,dist,members,strength,budget):
+    fraction=.66 if len(members)>2 else (.84 if len(members)==2 else 1)
+    factor=min(strength*fraction,budget*fraction/dist,1-40/dist)*limit((dist-55)/125)
+    target=(round(p[0]+factor*dx),round(p[1]+factor*dy))
+    if 4<=distance(p,target)<=round(budget):return target
+
+COMBINED='Magnetic + Power steering'
+
 class Engine:
     def __init__(self):
         self.trace=Trail()
         self.radius=140
-        self.strength=32
+        self.strength=50
+        self.last_moves={}
         self.reset()
     def reset(self):
         self.trace.clear()
+        self.reset_path()
         self.context=None
         self.cached=None
         self.previous=None
         self.pressed=None
         self.blocked=False
         self.gesture()
+    def reset_path(self,p=None,t=0):
+        self.path_point=self.path_anchor=p
+        self.path_since=t
+        self.path_manual=self.path_assist=0.
+
+    def sample_path(self,p,t):
+        # Accumulate every sampled segment even when the trail is hidden.
+        # The three-second boundary matches the visible route.
+        if self.path_point is None:
+            self.reset_path(p,t)
+            return
+        if t-self.path_since>=3.:
+            self.reset_path(self.path_point,t)
+        self.path_manual+=distance(self.path_point,p)
+        self.path_point=p
+        if distance(self.path_anchor,p)>RADIUS:
+            self.path_anchor=p
+            self.path_since=t
+
+    def last_move(self,model):
+        item=self.last_moves.get(id(model))
+        return item[1:] if item and item[0] is model else None
+
+    def desktop_move(self,models):
+        return max((self.last_move(m) for m in models.values() if id(m) in self.last_moves),
+                   key=lambda x:x[0],default=None)
+
     def gesture(self,keep_pending=False):
         if not keep_pending:self.pending=[]
         self.samples=deque()
@@ -217,8 +254,15 @@ class Engine:
         self.last_region=None
         self.nudges=0
         self.used=0.
+        self.magnetic_used=0.
+        self.magnetic_count=0
+        self.magnetic_region=None
+        self.is_magnetic=False
         self.proposed=None
         self.stop_until=0.
+        self.credit=0.
+        self.next_steer=0.
+        self.steering=False
     def score_pending(self,m,goal):
         for start,end in self.pending:
             delta=distance(start,goal)-distance(end,goal)
@@ -242,7 +286,7 @@ class Engine:
         return False
 
     def step(self,m,key,p,t,buttons=0,mode='Highlight',threshold=.81,minimum=2):
-        """One sample. Mask 1 is left button. Only permit additional moves toward a more specific subset."""
+        """One sample. Mask 1 is left button. Magnetic refines. Power steering may keep the same target."""
         if key!=self.context:
             self.reset()
             self.context=key
@@ -255,14 +299,17 @@ class Engine:
             self.mark=None
             if buttons!=1:
                 self.trace.clear()
+                self.reset_path()
                 self.gesture()
                 self.pressed=None
                 self.blocked=True
             elif self.pressed is None:
+                self.sample_path(p,t)
                 self.trace.sample(p,t)
                 self.pressed=(p,t)
             elif distance(p,self.pressed[0])>6:
                 self.trace.clear()
+                self.reset_path()
                 self.gesture()
                 self.pressed=None
                 self.blocked=True
@@ -271,6 +318,9 @@ class Engine:
             origin,down=self.pressed
             self.pressed=None
             if t-down<.72 and distance(origin,p)<=6:
+                if self.path_manual+self.path_assist>0:
+                    self.last_moves[id(m)]=(m,t,self.path_manual,self.path_assist)
+                self.reset_path(p,t)
                 self.trace.click(origin,t)
                 self.score_pending(m,origin)
                 if self.trial and down-self.trial['time']<1.5:
@@ -286,9 +336,12 @@ class Engine:
                         if hit:
                             m['landed']+=1
                 self.previous=learn(m,origin,self.previous)['id']
-            else:self.trace.clear()
+            else:
+                self.trace.clear()
+                self.reset_path()
             self.gesture()
             return
+        self.sample_path(p,t)
         self.trace.sample(p,t)
         if t<self.stop_until:return
         q=self.samples
@@ -301,6 +354,9 @@ class Engine:
         if q and p==q[-1][1:]:
             if t-q[-1][0]>.16:self.mark=None
             return
+        # Earn assistance only from fresh, physical travel. A stationary
+        # cursor and the echo of our own last warp earn no credit.
+        previous=q[-1] if q else None
         q.append((t,*p))
         while len(q)>1 and t-q[0][0]>.16:q.popleft()
         radius=0 if mode=='Teleport' else self.radius
@@ -311,12 +367,14 @@ class Engine:
             self.cached=cache
         pred=predict(m,list(q),self.previous,minimum,self.regions)
         if not pred or pred[1]<threshold-.14 or pred[2]<.035:
+            self.credit=0.
             self.candidate=None
             self.stable=0
             if self.mark and t-self.mark[2]>.095:self.mark=None
             return
         s,score,gap,speed=pred
         if self.candidate!=s['id']:
+            self.credit=0.
             self.candidate=s['id']
             self.stable=0
         self.stable+=1
@@ -329,6 +387,58 @@ class Engine:
             self.trial['time']=t
         if mode=='Highlight' or self.stable<(3 if self.moved else 4):return
         if self.proposed is not None:return
+        self.is_magnetic=False
+        if mode in ('Power steering',COMBINED):
+            if not previous or (self.moved and not members.issubset(self.last_region)):
+                self.credit=0.
+                return
+            dx,dy=aim(s,p,(p[0]-q[0][1],p[1]-q[0][2]))
+            dist=hypot(dx,dy)
+            ux,uy=p[0]-previous[1],p[1]-previous[2]
+            travel=hypot(ux,uy)
+            strength=limit(self.strength/100)
+            if (not strength or score<threshold or gap<.09 or speed<150 or
+                not 52<dist<=1150 or not travel or t-previous[0]>.075):
+                self.credit=0.
+                return
+            forward=(ux*dx+uy*dy)/dist
+            cosine=forward/travel
+            if cosine<.85:
+                self.credit=0.
+                return
+            budget=650*strength-self.used
+            # Give a broad or newly narrowed target priority. Steering
+            # confirmations never consume a magnetic refinement slot.
+            if (mode==COMBINED and speed>=220 and dist>=78 and
+                self.magnetic_count<3 and (self.magnetic_region is None or
+                members<self.magnetic_region)):
+                remaining=min(budget,328.125*strength-self.magnetic_used)
+                target=magnet(p,dx,dy,dist,members,strength,remaining)
+                if target and distance(p,target)<=budget:
+                    self.is_magnetic=True
+                    self.steering=False
+                    self.credit=0.
+                    self.proposed=(s,t,speed,m)
+                    self.stop_until=t+.028
+                    self.stable=0
+                    self.candidate=None
+                    q.clear()
+                    return target
+            # Cosine ramp, speed ramp and soft braking at the target.
+            gain=strength*limit((cosine-.85)/.13)*limit((speed-150)/180)*limit((dist-52)/100)
+            self.credit=min(14.,self.credit+forward*gain)
+            if t<self.next_steer or self.credit<2:return
+            amount=min(self.credit,budget,dist-50)
+            if amount<2:return
+            target=(round(p[0]+amount*dx/dist),round(p[1]+amount*dy/dist))
+            step=distance(p,target)
+            if step>budget or step>14.7 or step<1:return
+            self.credit=max(0.,self.credit-step)
+            self.steering=True
+            self.proposed=(s,t,speed,m)
+            self.next_steer=t+.018
+            return target
+        self.steering=False
         if self.moved and (mode!='Magnetic' or self.nudges>=3 or not members<self.last_region):return
         dx,dy=aim(s,p,(p[0]-q[0][1],p[1]-q[0][2]))
         dist=hypot(dx,dy)
@@ -336,25 +446,49 @@ class Engine:
         strength=min(.90,max(0.,self.strength/100))
         # Share a single motion budget between broad and finer assists.
         budget=max(0,328.125*strength-self.used)
-        fraction=.66 if len(members)>2 else (.84 if len(members)==2 else 1)
-        factor=1 if mode=='Teleport' else min(strength*fraction,budget*fraction/dist,1-40/dist)*limit((dist-55)/125)
-        target=(round(p[0]+factor*dx),round(p[1]+factor*dy))
-        if distance(p,target)<4 or (mode=='Magnetic' and distance(p,target)>round(budget)):return
+        if mode=='Teleport':
+            target=(round(p[0]+dx),round(p[1]+dy))
+        else:
+            target=magnet(p,dx,dy,dist,members,strength,budget)
+            if not target:return
+            self.is_magnetic=True
         self.proposed=(s,t,speed,m)
         self.stop_until=t+(.26 if mode=='Teleport' else .028)
         self.stable=0
         self.candidate=None
         q.clear()
         return target
+    def rejected(self):
+        if self.proposed is not None:
+            self.proposed=None
+            self.credit=0.
+            self.stable=0
+            self.samples.clear()
+
     def confirmed(self,p,destination):
         if not self.proposed:return
         s,t,speed,m=self.proposed
         self.proposed=None
         step=distance(p,destination)
         if step<=0:return
+        if self.steering and self.samples:
+            # Translate the history so the next predictor sees only hand
+            # motion, with the latest sample at the measured endpoint.
+            _,x,y=self.samples[-1]
+            a,b=round(destination[0])-x,round(destination[1])-y
+            self.samples=deque((ts,X+a,Y+b) for ts,X,Y in self.samples)
+        if self.is_magnetic:
+            self.magnetic_used+=step
+            self.magnetic_count+=1
+            self.magnetic_region=ids(s)
         self.moved=True
         self.nudges+=1
         self.last_region=ids(s)
+        # The OS can report more hand travel between polling and a warp.
+        self.sample_path(p,t)
+        self.path_assist+=step
+        self.path_anchor=self.path_point=destination
+        self.path_since=t
         self.trace.add(p)
         self.trace.add(destination,True)
         if self.trace.enabled:self.trace.restart_timer(destination,t)

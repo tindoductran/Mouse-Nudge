@@ -1,20 +1,20 @@
 > C:\Users\tintr\AppData\Local\Programs\Python\Python313\python.exe -m unittest discover
-.............................................................................
+................................................................................................
 ----------------------------------------------------------------------
-Ran 77 tests in 0.199s
+Ran 96 tests in 0.246s
 
 OK
-> C:\Users\tintr\AppData\Local\Programs\Python\Python313\python.exe C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta3\Mouse-Nudge-Beta3\tk_probe.py C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\base.json
+> C:\Users\tintr\AppData\Local\Programs\Python\Python313\python.exe C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta6 (1)\Mouse-Nudge-Beta6\tk_probe.py C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\base.json
 Python 3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)] base C:\Users\tintr\AppData\Local\Programs\Python\Python313
 TCL_LIBRARY C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tcl8.6
 TK_LIBRARY C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tk8.6
-> C:\Users\tintr\AppData\Local\Programs\Python\Python313\python.exe -m venv C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env
-> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env\Scripts\python.exe C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta3\Mouse-Nudge-Beta3\tk_probe.py C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\tk.json
+> C:\Users\tintr\AppData\Local\Programs\Python\Python313\python.exe -m venv C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env
+> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env\Scripts\python.exe C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta6 (1)\Mouse-Nudge-Beta6\tk_probe.py C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\tk.json
 Python 3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)] base C:\Users\tintr\AppData\Local\Programs\Python\Python313
 TCL_LIBRARY C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tcl8.6
 TK_LIBRARY C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tk8.6
 {'tcl': 'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\tcl\\tcl8.6', 'tk': 'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\tcl\\tk8.6', 'extension': 'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\DLLs\\_tkinter.pyd', 'package': 'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tkinter'}
-> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env\Scripts\python.exe -m pip install pyinstaller>=6.10,<7
+> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env\Scripts\python.exe -m pip install pyinstaller>=6.10,<7
 Collecting pyinstaller<7,>=6.10
   Using cached pyinstaller-6.22.3-py3-none-win_amd64.whl.metadata (8.5 kB)
 Collecting altgraph (from pyinstaller<7,>=6.10)
@@ -40,82 +40,82 @@ Installing collected packages: altgraph, setuptools, pywin32-ctypes, pefile, pac
 Successfully installed altgraph-0.17.5 packaging-26.4 pefile-2024.8.26 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 pywin32-ctypes-0.2.3 setuptools-84.2.1
 
 [notice] A new release of pip is available: 24.2 -> 26.3.1
-[notice] To update, run: C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env\Scripts\python.exe -m pip install --upgrade pip
-> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env\Scripts\python.exe -m PyInstaller --clean --onedir --windowed --noupx --name Mouse Nudge --specpath C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5 --distpath C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\dist --workpath C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\build --additional-hooks-dir C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\hooks --runtime-hook C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\load_tk.py --hidden-import tkinter --hidden-import tkinter.ttk --hidden-import tkinter.messagebox --hidden-import _tkinter --add-binary C:\Users\tintr\AppData\Local\Programs\Python\Python313\DLLs\_tkinter.pyd:. --add-data C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tcl8.6:_tcl_data --add-data C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tk8.6:_tk_data --add-binary C:\Users\tintr\AppData\Local\Programs\Python\Python313\DLLs\tcl86t.dll:. --add-binary C:\Users\tintr\AppData\Local\Programs\Python\Python313\DLLs\tk86t.dll:. C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta3\Mouse-Nudge-Beta3\MouseNudge.py
-274 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
-275 INFO: Python: 3.13.0
-319 INFO: Platform: Windows-11-10.0.26300-SP0
-319 INFO: Python environment: C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env
-320 INFO: wrote C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\Mouse Nudge.spec
-323 INFO: Removing temporary files and cleaning cache in C:\Users\tintr\AppData\Local\pyinstaller
-333 INFO: Module search paths (PYTHONPATH):
-['C:\\Users\\tintr\\Downloads\\Mouse-Nudge-3.9-beta3\\Mouse-Nudge-Beta3',
+[notice] To update, run: C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env\Scripts\python.exe -m pip install --upgrade pip
+> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env\Scripts\python.exe -m PyInstaller --clean --onedir --windowed --noupx --name Mouse Nudge --specpath C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky --distpath C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\dist --workpath C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\build --additional-hooks-dir C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\hooks --runtime-hook C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\load_tk.py --hidden-import tkinter --hidden-import tkinter.ttk --hidden-import tkinter.messagebox --hidden-import _tkinter --add-binary C:\Users\tintr\AppData\Local\Programs\Python\Python313\DLLs\_tkinter.pyd:. --add-data C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tcl8.6:_tcl_data --add-data C:\Users\tintr\AppData\Local\Programs\Python\Python313\tcl\tk8.6:_tk_data --add-binary C:\Users\tintr\AppData\Local\Programs\Python\Python313\DLLs\tcl86t.dll:. --add-binary C:\Users\tintr\AppData\Local\Programs\Python\Python313\DLLs\tk86t.dll:. C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta6 (1)\Mouse-Nudge-Beta6\MouseNudge.py
+284 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+285 INFO: Python: 3.13.0
+327 INFO: Platform: Windows-11-10.0.26300-SP0
+328 INFO: Python environment: C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env
+328 INFO: wrote C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\Mouse Nudge.spec
+332 INFO: Removing temporary files and cleaning cache in C:\Users\tintr\AppData\Local\pyinstaller
+342 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\tintr\\Downloads\\Mouse-Nudge-3.9-beta6 (1)\\Mouse-Nudge-Beta6',
  'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\python313.zip',
  'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\DLLs',
  'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313\\Lib',
  'C:\\Users\\tintr\\AppData\\Local\\Programs\\Python\\Python313',
- 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env',
- 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages',
- 'C:\\Users\\tintr\\Downloads\\Mouse-Nudge-3.9-beta3\\Mouse-Nudge-Beta3']
-859 INFO: Appending 'binaries' from .spec
-859 INFO: Appending 'datas' from .spec
-955 INFO: checking Analysis
-955 INFO: Building Analysis because Analysis-00.toc is non existent
-956 INFO: Looking for Python shared library...
-956 INFO: Using Python shared library: C:\Users\tintr\AppData\Local\Programs\Python\Python313\python313.dll
-956 INFO: Running Analysis Analysis-00.toc
-956 INFO: Target bytecode optimization level: 0
-956 INFO: Initializing module dependency graph...
-958 INFO: Initializing module graph hook caches...
-976 INFO: Analyzing modules for base_library.zip ...
-2902 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-3527 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-4837 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-6019 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-6495 INFO: Caching module dependency graph...
-6535 INFO: Analyzing C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta3\Mouse-Nudge-Beta3\MouseNudge.py
-6600 INFO: Processing standard module hook 'hook-panel.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-6602 WARNING: collect_data_files - skipping data collection for module 'panel' as it is not a package.
-6893 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-6909 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\hooks\\pre_find_module_path'
-7059 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-7156 INFO: Processing module hooks (post-graph stage)...
-7160 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks'
-7161 INFO: TclTkInfo: initializing cached Tcl/Tk info...
-7447 INFO: Performing binary vs. data reclassification (1013 entries)
-14730 INFO: Looking for ctypes DLLs
-14743 INFO: Analyzing run-time hooks ...
-14743 INFO: Including custom run-time hook 'C:/Users/tintr/AppData/Local/Temp/MouseNudgeBuild-t92cmae5/load_tk.py'
-14748 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-14749 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-t92cmae5\\env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-14777 INFO: Creating base_library.zip...
-14799 INFO: Looking for dynamic libraries
-15029 INFO: Extra DLL search directories (AddDllDirectory): []
-15029 INFO: Extra DLL search directories (PATH): []
-15350 INFO: Warnings written to C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\build\Mouse Nudge\warn-Mouse Nudge.txt
-15369 INFO: Graph cross-reference written to C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\build\Mouse Nudge\xref-Mouse Nudge.html
-15427 INFO: checking PYZ
-15427 INFO: Building PYZ because PYZ-00.toc is non existent
-15427 INFO: Building PYZ (ZlibArchive) C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\build\Mouse Nudge\PYZ-00.pyz
-15576 INFO: Building PYZ (ZlibArchive) C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\build\Mouse Nudge\PYZ-00.pyz completed successfully.
-15582 INFO: checking PKG
-15583 INFO: Building PKG because PKG-00.toc is non existent
-15583 INFO: Building PKG (CArchive) Mouse Nudge.pkg
-15635 INFO: Building PKG (CArchive) Mouse Nudge.pkg completed successfully.
-15636 INFO: Bootloader C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\env\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
-15636 INFO: checking EXE
-15636 INFO: Building EXE because EXE-00.toc is non existent
-15636 INFO: Building EXE from EXE-00.toc
-15636 INFO: Copying bootloader EXE to C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\build\Mouse Nudge\Mouse Nudge.exe
-15717 INFO: Copying icon to EXE
-15764 INFO: Copying 0 resources to EXE
-15764 INFO: Embedding manifest in EXE
-15804 INFO: Appending PKG archive to EXE
-15894 INFO: Fixing EXE headers
-16190 INFO: Building EXE from EXE-00.toc completed successfully.
-16199 INFO: checking COLLECT
-16199 INFO: Building COLLECT because COLLECT-00.toc is non existent
-16200 INFO: Building COLLECT COLLECT-00.toc
-17671 INFO: Building COLLECT COLLECT-00.toc completed successfully.
-17692 INFO: Build complete! The results are available in: C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\dist
-> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-t92cmae5\dist\Mouse Nudge\Mouse Nudge.exe --check-startup
+ 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env',
+ 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages',
+ 'C:\\Users\\tintr\\Downloads\\Mouse-Nudge-3.9-beta6 (1)\\Mouse-Nudge-Beta6']
+866 INFO: Appending 'binaries' from .spec
+867 INFO: Appending 'datas' from .spec
+890 INFO: checking Analysis
+890 INFO: Building Analysis because Analysis-00.toc is non existent
+890 INFO: Looking for Python shared library...
+890 INFO: Using Python shared library: C:\Users\tintr\AppData\Local\Programs\Python\Python313\python313.dll
+890 INFO: Running Analysis Analysis-00.toc
+890 INFO: Target bytecode optimization level: 0
+890 INFO: Initializing module dependency graph...
+893 INFO: Initializing module graph hook caches...
+928 INFO: Analyzing modules for base_library.zip ...
+2625 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+3002 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+4237 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+4859 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+6711 INFO: Caching module dependency graph...
+6750 INFO: Analyzing C:\Users\tintr\Downloads\Mouse-Nudge-3.9-beta6 (1)\Mouse-Nudge-Beta6\MouseNudge.py
+6816 INFO: Processing standard module hook 'hook-panel.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6818 WARNING: collect_data_files - skipping data collection for module 'panel' as it is not a package.
+7133 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+7150 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\hooks\\pre_find_module_path'
+7351 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+7415 INFO: Processing module hooks (post-graph stage)...
+7418 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks'
+7419 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+7695 INFO: Performing binary vs. data reclassification (1013 entries)
+7846 INFO: Looking for ctypes DLLs
+7856 INFO: Analyzing run-time hooks ...
+7856 INFO: Including custom run-time hook 'C:/Users/tintr/AppData/Local/Temp/MouseNudgeBuild-s5v0s_ky/load_tk.py'
+7867 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7869 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\tintr\\AppData\\Local\\Temp\\MouseNudgeBuild-s5v0s_ky\\env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7894 INFO: Creating base_library.zip...
+7916 INFO: Looking for dynamic libraries
+8137 INFO: Extra DLL search directories (AddDllDirectory): []
+8137 INFO: Extra DLL search directories (PATH): []
+8427 INFO: Warnings written to C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\build\Mouse Nudge\warn-Mouse Nudge.txt
+8448 INFO: Graph cross-reference written to C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\build\Mouse Nudge\xref-Mouse Nudge.html
+8509 INFO: checking PYZ
+8509 INFO: Building PYZ because PYZ-00.toc is non existent
+8510 INFO: Building PYZ (ZlibArchive) C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\build\Mouse Nudge\PYZ-00.pyz
+8659 INFO: Building PYZ (ZlibArchive) C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\build\Mouse Nudge\PYZ-00.pyz completed successfully.
+8666 INFO: checking PKG
+8666 INFO: Building PKG because PKG-00.toc is non existent
+8666 INFO: Building PKG (CArchive) Mouse Nudge.pkg
+8720 INFO: Building PKG (CArchive) Mouse Nudge.pkg completed successfully.
+8721 INFO: Bootloader C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\env\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+8722 INFO: checking EXE
+8722 INFO: Building EXE because EXE-00.toc is non existent
+8722 INFO: Building EXE from EXE-00.toc
+8722 INFO: Copying bootloader EXE to C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\build\Mouse Nudge\Mouse Nudge.exe
+8808 INFO: Copying icon to EXE
+8855 INFO: Copying 0 resources to EXE
+8855 INFO: Embedding manifest in EXE
+8895 INFO: Appending PKG archive to EXE
+8982 INFO: Fixing EXE headers
+9270 INFO: Building EXE from EXE-00.toc completed successfully.
+9279 INFO: checking COLLECT
+9280 INFO: Building COLLECT because COLLECT-00.toc is non existent
+9280 INFO: Building COLLECT COLLECT-00.toc
+10921 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+10943 INFO: Build complete! The results are available in: C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\dist
+> C:\Users\tintr\AppData\Local\Temp\MouseNudgeBuild-s5v0s_ky\dist\Mouse Nudge\Mouse Nudge.exe --check-startup

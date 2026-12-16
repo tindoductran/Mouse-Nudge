@@ -49,9 +49,10 @@ def bounds(hwnd):
     if rect(hwnd,c.byref(r)):return r.left,r.top,r.right-r.left,r.bottom-r.top
 def inside(hwnd,p):
     return root(under(w.POINT(*p)),2)==hwnd
-def move(hwnd,box,p,q):
+def move(hwnd,box,p,q,strict=False):
     if fg()!=hwnd or bounds(hwnd)!=box or not inside(hwnd,q):return False
     current=cursor()
+    if strict and current!=p:return False
     if not current or max(abs(a-b) for a,b in zip(p,current))>18:return False
     if buttons() or down(16) or down(27):return False
     if not setpos(*q):return False
@@ -161,7 +162,7 @@ class StatsWindow:
             prior=select(mem,bmp)
             bkmode(mem,1)
             for kind,l,t,r,b,*style in panel.drawing(data):
-                area=w.RECT(round(l*scale),round(t*height/130),round(r*scale),round(b*height/130))
+                area=w.RECT(round(l*scale),round(t*height/panel.HEIGHT),round(r*scale),round(b*height/panel.HEIGHT))
                 if kind=='fill':
                     pen=brush(color(style[0]))
                     try:fillrect(mem,c.byref(area),pen)

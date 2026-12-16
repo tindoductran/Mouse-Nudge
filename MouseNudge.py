@@ -1,8 +1,8 @@
-"""Mouse Nudge 3.9 Beta 3. Run with Python 3.10+."""
+"""Mouse Nudge 3.9 Beta 6. Run with Python 3.10+."""
 import panel,trail
 import json,os,sys,time,traceback
 from pathlib import Path
-from predictor import Engine,new_model,learn,targets,totals,breakdown
+from predictor import COMBINED,Engine,new_model,learn,targets,totals,breakdown
 WIN=sys.platform=='win32'
 if WIN:import desktop as win
 import tkinter as tk
@@ -33,15 +33,15 @@ class App:
         self.r=r
         if WIN:
             r.tk.call('tk','scaling',min(1.5,float(r.tk.call('tk','scaling'))))
-        r.title('Mouse Nudge 3.9 Beta 3   /   A little nudge goes a long way')
+        r.title('Mouse Nudge 3.9 Beta 6   /   A little nudge goes a long way')
         r.configure(bg=BG)
         r.geometry('%dx%d'%(min(1040,r.winfo_screenwidth()-30),min(735,r.winfo_screenheight()-85)))
         r.minsize(790,570)
         r.protocol('WM_DELETE_WINDOW',self.close)
         self.engine=Engine()
-        self.mode=tk.StringVar(value='Highlight')
+        self.mode=tk.StringVar(value=COMBINED)
         self.threshold=tk.IntVar(value=80)
-        self.strength=tk.IntVar(value=32)
+        self.strength=tk.IntVar(value=50)
         self.near=tk.StringVar(value='140 px')
         self.paused=False
         self.ring=None
@@ -111,15 +111,16 @@ class App:
         side=tk.Frame(r,bg='white',padx=12,pady=7)
         side.pack(side='left',fill='y',padx=(16,6),pady=(0,14))
         label(side,'Assistance',13,bold=True).pack(anchor='w')
-        for name,sub in [('Highlight','Show a spot or group'),('Magnetic','Guide toward the edge'),('Teleport','Single spots only')]:
-            tk.Radiobutton(side,text=name,variable=self.mode,value=name,command=self.changed,
-                bg='white',fg=INK,selectcolor=MINT,activebackground='white',font=('Segoe UI',10,'bold')).pack(anchor='w',pady=(2,0))
-        self.powerlabel=label(side,'Magnetic strength   32%',10,TEAL,bold=True)
+        selector=ttk.Combobox(side,state='readonly',textvariable=self.mode,width=25,
+            values=[COMBINED,'Magnetic','Power steering','Highlight','Teleport'])
+        selector.pack(fill='x',pady=6)
+        selector.bind('<<ComboboxSelected>>',lambda event:self.changed())
+        self.powerlabel=label(side,'Combined strength   50%',10,TEAL,bold=True)
         self.powerlabel.pack(anchor='w',pady=(6,0))
         self.power=tk.Scale(side,from_=0,to=90,variable=self.strength,bg='white',fg=INK,highlightthickness=0,
             orient='horizontal',length=194,troughcolor='#b6e8d9',showvalue=False,command=self.change_strength)
         self.power.pack(fill='x')
-        self.powerhint=label(side,'Up to 105 px per sweep',9,DIM)
+        self.powerhint=label(side,'Up to 325 px per sweep',9,DIM)
         self.powerhint.pack(anchor='w')
         label(side,'Group nearby clicks',10,bold=True).pack(anchor='w',pady=(6,0))
         group=ttk.Combobox(side,state='readonly',textvariable=self.near,width=17,
@@ -171,6 +172,8 @@ class App:
             v.pack(anchor='w')
             label(c,title,9,DIM).pack(anchor='w')
             self.cards.append(v)
+        self.last_click=label(body,'',10,TEAL,BG,True,anchor='w')
+        self.last_click.pack(fill='x',pady=(0,4))
         self.scope=label(body,'',9,DIM,BG,anchor='w')
         self.scope.pack(fill='x',pady=(0,5))
         self.book=ttk.Notebook(body)
@@ -236,11 +239,15 @@ class App:
         button(row,'Erase all data',self.erase).pack(side='left')
         guide=tk.Text(self.guide,wrap='word',font=('Segoe UI',10),fg=INK,relief='flat',height=8,width=30,padx=6,pady=5)
         guide.pack(fill='both',expand=True)
-        guide.insert('1.0',"""1   Try Highlight first
+        guide.insert('1.0',"""1   Magnetic + Power steering starts at 50%
 
-Press Load demo. Move from Start up toward A. Try a steady sweep, then try steering toward B. Watch the highlighted area narrow. The readout shows how many locations are in the current prediction. Only you click.
+Select Highlight for a preview without movement. Press Load demo. Move from Start up toward A. Try a steady sweep, then try steering toward B. Watch the highlighted area narrow. The readout shows how many locations are in the current prediction. Only you click.
 
 After Reset practice, click A and B once each. That pair can already attract the pointer. Click C, D and E to expand the group. A clear approach can narrow from the whole group to a smaller area, even to one spot.
+
+The combined mode makes larger Magnetic nudges and adds smaller steering boosts between them. Both share one overall pixel cap. The white number beside a click counts all nudges drawn on that path, including tiny ones.
+
+Power steering adds small assists to fresh forward motion toward the same group or a smaller one. Try 32%, then 50%. It eases off near the target. Turning away, stopping or losing confidence stops the boost. The slider is the maximum boost relative to hand movement.
 
 Magnetic strength controls the maximum fraction of the remaining distance covered by a nudge. Up to three nudges can share one movement budget, each aimed at a smaller group. Raising it also raises the pixel cap. Start at 32%, then try 50%. Zero keeps the highlight without a nudge. Movement threshold controls how confident the prediction must be.
 
@@ -259,6 +266,8 @@ Hold Shift to bypass learning and movement. Esc pauses until you press Resume he
 4   Understand the numbers
 
 Show path after click displays the sampled route for 1.25 seconds after each left click. The route starts at your last click or your most recent 3-second pause (within 6 px). Choose Pause threshold on the practice board for all apps. Purple rings mark rests lasting at least that long (default 300 ms). Each pause locks in earlier nudge colors without adding a click. Blue shows movement. Green arrows helped, coral arrows moved away, gold arrows were neutral. The white diamond marks the latest click. Paths stay in memory only.
+
+Last click shows your portion of the sampled pointer path and the portion moved by Mouse Nudge. All confirmed nudges count, including corrections in the wrong direction. A stationary click keeps the last moving result.
 
 The Windows stats panel sits above the primary taskbar. It shows net progress in pixels, assisted pixels, nudges and prediction hits. The lower row combines every saved layout of the active enabled program. It reads No active app when you return to Mouse Nudge or switch to a program you have not enabled.
 
@@ -316,7 +325,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
                     if self.focus==(current,pid):app=self.last_app
                     else:app=win.name(pid)
                     if not self.eligible(app):app=None
-                self.panel_data=panel.snapshot(self.models,app,self.paused)
+                self.panel_data=panel.snapshot(self.models,app,self.paused,self.engine.desktop_move(self.models))
             self.overlay.tick(t,mode,self.panel_data)
         except Exception:
             traceback.print_exc()
@@ -354,6 +363,8 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
         self.hide_path()
         if not points:return
         lines=list(trail.strokes(points))
+        width=(self.cv.winfo_width() if offset is None else self.engine.context[1][2])
+        lines.extend(trail.counter(points,width))
         self.path_until=time.monotonic()+1.25
         if offset is None:
             for line,code,width in lines:
@@ -383,6 +394,11 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
     def change_strength(self,value):
         n=int(float(value))
         self.engine.strength=n
+        if self.mode.get() in (COMBINED,'Power steering'):
+            title='Combined strength' if self.mode.get()==COMBINED else 'Steering boost'
+            self.powerlabel.config(text=f'{title}   {n}%')
+            self.powerhint.config(text=f'Up to {650*n/100:g} px per sweep')
+            return
         self.powerlabel.config(text=f'Magnetic strength   {n}%')
         self.powerhint.config(text=f'Up to {round(328.125*n/100)} px per sweep')
     def change_range(self,event):
@@ -391,6 +407,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
     def regions(self,m):
         return targets(m,0,3) if self.mode.get()=='Teleport' else targets(m,self.engine.radius)
     def changed(self):
+        self.change_strength(self.strength.get())
         self.clear()
         self.refresh()
     def draw(self,event=None):
@@ -398,6 +415,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
         w,h=c.winfo_width(),c.winfo_height()
         if not hasattr(self,'size') or self.size!=(w,h):
             if hasattr(self,'size'):
+                self.engine.last_moves.pop(id(self.practice),None)
                 self.practice=new_model()
                 self.clear()
             self.size=(w,h)
@@ -417,6 +435,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
         self.refresh()
     def reset_board(self):
         self.clear()
+        self.engine.last_moves.pop(id(self.practice),None)
         self.practice=new_model()
         self.report.config(text='')
         self.refresh()
@@ -432,7 +451,9 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
             if self.engine.context!='Practice':
                 self.engine.reset()
                 self.engine.context='Practice'
-            self.engine.trace.sample((e.x,e.y),time.monotonic())
+            t=time.monotonic()
+            self.engine.sample_path((e.x,e.y),t)
+            self.engine.trace.sample((e.x,e.y),t)
     def press(self,e):
         self.cv.focus_set()
         if self.engine.context!='Practice':
@@ -464,14 +485,15 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
             if WIN:
                 hwnd=win.root(self.cv.winfo_id(),2)
                 x,y=self.cv.winfo_rootx(),self.cv.winfo_rooty()
-                ok=win.move(hwnd,win.bounds(hwnd),(x+p[0],y+p[1]),(x+q[0],y+q[1]))
+                ok=win.move(hwnd,win.bounds(hwnd),(x+p[0],y+p[1]),(x+q[0],y+q[1]),strict=self.engine.steering)
             else:
                 self.cv.event_generate('<Motion>',x=q[0],y=q[1],warp=True)
                 ok=(p,q)
             if ok:
                 if WIN:ok=tuple((a-x,b-y) for a,b in ok)
                 self.engine.confirmed(*ok)
-                self.refresh()
+                if not self.engine.steering:self.refresh()
+            else:self.engine.rejected()
     def eligible(self,name):
         return bool(name and name not in PROTECTED and name not in self.excluded and
                     ((self.all_apps and not self.exclusion_error) or name in self.enabled))
@@ -555,6 +577,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
         name=self.pick.get()
         if not messagebox.askyesno('Forget layout','Remove learned spots and statistics for '+name+'?'):return
         if name=='Practice':self.reset_board()
+        self.engine.last_moves.pop(id(self.models.get(name)),None)
         self.models.pop(name,None)
         self.clear()
         self.dirty=True
@@ -563,6 +586,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
     def erase(self):
         if not messagebox.askyesno('Erase local history','Delete all learned spots, app names and statistics?'):return
         self.disable()
+        self.engine.last_moves.clear()
         self.models.clear()
         self.reset_board()
         self.dirty=self.load_error=False
@@ -579,7 +603,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
         self.desktop_distance.config(text=f'{round(assist):,} px assisted')
     def explain(self,m):
         if self.mode.get()=='Highlight':return 'Highlight only. Select Magnetic to move the pointer.'
-        if self.mode.get()=='Magnetic' and self.strength.get()==0:return 'Strength is 0%. Increase it for movement.'
+        if self.mode.get() in (COMBINED,'Magnetic','Power steering') and self.strength.get()==0:return 'Strength is 0%. Increase it for movement.'
         if not m.get('nudges',0):return 'Prediction hits can occur without a nudge.'
         return 'Net saved measures progress toward a pause or click.'
     def refresh(self):
@@ -594,6 +618,7 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
         self.update_totals()
         good,bad,eff=breakdown([m])
         detail=f'{good:,.0f} beneficial px   /   {bad:,.0f} wasted px   /   {eff} efficiency' if m.get('nudges') else self.explain(m)
+        self.last_click.config(text=panel.movement_text(self.engine.last_move(m)))
         self.scope.config(text=('Practice only' if m is self.practice else 'Selected desktop layout')+'   /   '+detail)
         for v,s in zip(self.cards,[('%d / %d'%(m['hits'],m['trials'])),f"{m.get('nudges',0):,}",f"{round(m.get('assisted',m['pixels'])):,}",f"{round(good-bad):,}"]):
             v.config(text=str(s))
@@ -709,11 +734,13 @@ Desktop models store app names, layout sizes, aggregate locations, click counts,
             if safe(a,b) and win.inside(h,(x0+a,y0+b)):target=(x0+a,y0+b,*mark[3])
         if self.ring:self.ring.mark(target if self.draw_ring.get() else None)
         if q and target and safe(*q):
-            moved=win.move(h,box,p,(x0+q[0],y0+q[1]))
+            dest=(x0+q[0],y0+q[1])
+            moved=win.move(h,box,p,dest,strict=True) if self.engine.steering else win.move(h,box,p,dest)
             if moved:
                 self.engine.confirmed(*((a-x0,b-y0) for a,b in moved))
                 self.dirty=True
                 self.update_totals()
+        if q and self.engine.proposed:self.engine.rejected()
         if changed:self.update_totals()
         self.message(self.mode.get()+'  /  '+layout+'  /  '+str(m['clicks'])+' clicks')
     def poll(self):

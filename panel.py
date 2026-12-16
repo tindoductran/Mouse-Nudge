@@ -40,15 +40,26 @@ def row(models):
     good,bad,eff=breakdown(items)
     return (f'{round(saved):,}',f'{round(assisted):,}',f'{nudges:,}',f'{hits:,}/{trials:,}',f'{good:,.0f} beneficial px    /    {bad:,.0f} wasted px    /    {eff} efficiency')
 
-def snapshot(models,app,paused=False):
+def movement_text(move):
+    if not move:return 'Last click   ·   Waiting for movement'
+    _,manual,assist=move
+    total=manual+assist
+    if not total:return 'Last click   ·   No movement'
+    you=round(100*manual/total)
+    return (f'Last click   ·   You {you}% ({manual:,.0f} px)   ·   '
+            f'Assisted {100-you}% ({assist:,.0f} px)   ·   Total {total:,.0f} px')
+
+HEIGHT=160
+
+def snapshot(models,app,paused=False,move=None):
     by_app=[m for k,m in models.items() if app and k.partition(' | ')[0].casefold()==app.casefold()]
     return ('Paused' if paused else 'Desktop',row(models.values()),
-            app or 'No active app',row(by_app) if app else ('—',)*4+('',))
+            app or 'No active app',row(by_app) if app else ('—',)*4+('',),movement_text(move))
 
 def anchor(area,dpi):
     left,top,right,bottom=area
-    scale=min(max(1,dpi/96),2.5,(right-left)/475,(bottom-top)/158)
-    width,height,gap=round(455*scale),round(130*scale),round(10*scale)
+    scale=min(max(1,dpi/96),2.5,(right-left)/475,(bottom-top)/(HEIGHT+28))
+    width,height,gap=round(455*scale),round(HEIGHT*scale),round(10*scale)
     return right-gap-width,bottom-gap-height,width,height
 
 def visible(mode,rect,cursor):
@@ -59,10 +70,10 @@ def visible(mode,rect,cursor):
     return not (x-2<=cursor[0]<x+w+2 and y-2<=cursor[1]<y+h+2)
 
 def drawing(data):
-    name,desktop,app,local=data
+    name,desktop,app,local,last=data
     # All coordinates are in 96 dpi logical pixels.
-    yield ('fill',0,0,455,130,'132F40')
-    yield ('fill',0,0,4,130,'68ECC7')
+    yield ('fill',0,0,455,HEIGHT,'132F40')
+    yield ('fill',0,0,4,HEIGHT,'68ECC7')
     yield ('fill',14,75,444,76,'345565')
     lefts=[14,133,219,309,367]
     rights=[129,213,302,362,444]
@@ -74,3 +85,6 @@ def drawing(data):
             yield ('text',lefts[i],y,rights[i],y+26,value,14 if i else 13,
                    '68ECC7' if i==1 else 'F6FAFF',i>0)
         yield ('text',14,y+25,444,y+49,nums[4],12,'AECADB',True)
+
+    yield ('fill',14,128,444,129,'345565')
+    yield ('text',14,130,444,158,last,12,'68ECC7',False)

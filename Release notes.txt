@@ -1,13 +1,48 @@
-Mouse Nudge 3.9 Beta 3
+Mouse Nudge 3.9 Beta 6
 A little nudge goes a long way.
 
 Mouse Nudge is a free experimental Windows pointer assistant. It learns frequent click locations in programs you enable. Highlight previews likely destinations. Magnetic gently moves the pointer toward them. Teleport makes a larger jump. You always click for yourself.
 
-Download Mouse-Nudge-3.9-beta3-Windows.zip. Extract the entire folder and open Mouse Nudge.exe. Keep the _internal folder in place. This build is unsigned.
+For the Python edition run Start Mouse Nudge.cmd. For a built Windows edition use Mouse-Nudge-3.9-beta6-Windows.zip. Extract the entire folder and open Mouse Nudge.exe. Keep the _internal folder in place. This build is unsigned.
 
-Try Practice first. Select Magnetic, click Load demo, then click Start and move toward A. Shift temporarily bypasses assistance. Esc pauses it. Closing the app stops it.
+Try Practice first. Use the combined default, click Load demo, then click Start and move toward A. Shift temporarily bypasses assistance. Esc pauses it. Closing the app stops it.
 
 New in this beta
+LAST CLICK
+Example: You 80% (400 px) / Assisted 20% (100 px) / Total 500 px.
+The floating stats panel shows the most recent moving click in enabled
+desktop apps. The main window shows the selected layout or Practice.
+A stationary click leaves the last moving result visible. These values
+stay in memory only and work with the path drawing turned off.
+
+Distance follows the sampled cursor route since the previous click,
+a three-second rest or the start of tracking. Turning and backtracking
+count. Every confirmed assist counts, even when it was unhelpful.
+The percentages measure cursor travel, not physical hand motion or time
+saved. Use Net saved px to judge whether assistance helped.
+
+COMBINED MODE (DEFAULT)
+A Magnetic nudge starts the approach when eligible. Smaller power steering
+boosts continue while you aim toward the group. When it narrows, another
+Magnetic nudge can take priority. No two assists fire on the same sample.
+Both use one strength slider and share the steering sweep limit below.
+The white number beside a click counts all assisted segments in its path.
+Tiny nudges still use green, coral or gold according to their effect.
+Select either individual mode from Assistance to compare.
+
+POWER STEERING
+Magnetic + Power steering starts selected at 50%. Choose Power steering to try ongoing
+assistance toward the same predicted spot or group, including a smaller
+group as the forecast narrows. Compare the two modes on the practice board.
+Click Start before each sweep to begin a fresh trail.
+
+The boost uses forward hand travel, direction and speed. At 50% a well
+aligned 20 px of hand movement can earn about 10 extra pixels. Credit is
+bounded and the boost tapers near the goal. It requires fresh movement
+and a clear prediction. No three-step limit applies in this mode.
+The sweep budget is 208 px at 32% and 325 px at 50%. Zero disables boost.
+Watch net saved pixels and coral arrows as well as the green sections.
+
 The builder locates Tcl/Tk in the base Python installation before checking the temporary Windows build environment. It checks that the packaged interface opens before creating the ZIP. Existing local profiles carry over. Close the previous version first. The pause threshold defaults to 300 ms and can be adjusted on the Practice tab.
 
 Known limitations

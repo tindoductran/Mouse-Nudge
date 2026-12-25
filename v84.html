@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarillion 83 • Living Canvas</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarillion 84 • Living Canvas</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#031119;color:#efffff;font:14px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,nav,aside,#toast{position:fixed;transition:opacity .55s;display:flex;align-items:center;gap:8px}
 header{inset:0 0 auto;padding:22px 3% 60px;background:linear-gradient(#02141bc9,transparent);pointer-events:none}header>*{pointer-events:auto}strong{font:clamp(21px,3vw,32px) Georgia;letter-spacing:-1px;margin-right:auto}small,label{color:#a5cec9;font-size:12px}button,input,select{font:inherit;color:inherit;border:1px solid #bcffff30;background:#06252fcc;border-radius:22px;padding:10px 15px;cursor:pointer;min-height:40px}button:hover,button.on{background:#28545c}button:focus-visible{outline:2px solid #abffdc}.mint{background:#a2f4d8;color:#062a2c;font-weight:650}.mint:hover{background:white}nav,aside,#toast{background:#041e26eb;border:1px solid #91ccb944;backdrop-filter:blur(16px);box-shadow:0 10px 36px #0004}nav{bottom:22px;left:50%;transform:translateX(-50%);padding:6px;border-radius:32px;white-space:nowrap;gap:2px}nav button{background:none;border:none}nav button:last-child{color:#acffdf}aside{right:16px;bottom:90px;width:min(346px,94vw);max-height:calc(100% - 112px);overflow:auto;border-radius:22px;display:block;padding:20px}aside[hidden]{display:none}h2{font:24px Georgia;margin:5px 0 14px}p{line-height:1.55;color:#cae1e1;margin:10px 0}label{display:block;margin:14px 0 5px}select,input{width:100%;border-radius:10px;background:#123941}input{cursor:text}#toast{left:50%;transform:translateX(-50%);bottom:94px;padding:9px 18px;border-radius:24px;text-align:center;pointer-events:none;white-space:nowrap;font-size:13px}.away header,.away nav,.away #toast{opacity:0;pointer-events:none}.away header>*{pointer-events:none}.away canvas{cursor:none}#code{font:14px monospace;letter-spacing:1px}.row{display:flex;gap:6px;margin:9px 0}.row>*{flex:1;min-width:0}.close{float:right;padding:4px;width:40px}svg{vertical-align:middle}hr{border:0;border-top:1px solid #fff2;margin:16px 0}
@@ -966,6 +966,9 @@ void main(){
   float pit82=smoothstep(.72,.97,grain)*(1.-softness);
   c*=1.-.24*pit82-.14*line82*(1.-pocket82);
   c+=vec3(.085,.076,.056)*pocket82*line82;
+  float mineral84=smoothstep(.6,.87,noise(st82*.035+.017*grain));
+  c*=mix(vec3(.98,1.,1.04),vec3(1.18,1.055,.87),mineral84);
+  c+=vec3(.067,.072,.06)*smoothstep(.77,.94,g)*pow(max(0.,dot(n,normalize(l+v))),14.)*(1.-softness);
   c=mix(c,c*vec3(.85,1.07,.72),.44*max(n.y,0.)*pocket82);
  }
  }
@@ -983,6 +986,9 @@ void main(){
  c*=mix(vec3(.93,1.04,.95),vec3(1.11,.98,.91),seed82);
  c+=vec3(.12,.165,.034)*rib82*(1.-.69*y)+vec3(.025,.043,.009)*rim82;
  c+=vec3(.042,.087,.013)*max(0.,-dot(v,l))*(.34+.66*rim82)*y;
+ float fleck84=noise(vec2(Q.z*.074,y*.31)+seed82);
+ c*=mix(vec3(.93,1.025,.97),vec3(1.13,1.04,.81),smoothstep(.49,.81,fleck84)*rim82);
+ c+=vec3(.034,.064,.009)*(1.-vein82)*max(0.,-dot(n,l))*(1.-rib82)*y;
  float age=smoothstep(.66,.99,leafStage.y)*smoothstep(.28,.9,y+.18*x);
  c=mix(c,c*vec3(1.48,.84,.59)+vec3(.105,.032,.0),age);
  c+=vec3(.043,.081,.004)*(1.-smoothstep(.84,.99,leafStage.x));
@@ -1055,6 +1061,9 @@ void main(){
  vec3 plate=normalize(n+vec3(.22*(sparkle-.5)-.14*cell.x,.24*cell.y+.17*(fract(sparkle*11.)-.5),0.));
  float flash=pow(max(0.,dot(plate,normalize(l+v))),31.);
  scales=mask*ridge;
+ float grazing84=pow(1.-clamp(abs(dot(plate,v)),0.,1.),4.);
+ float sheen84=pow(max(0.,dot(plate,normalize(l+v))),58.)*(.25+.75*ridge);
+ c+=mask*mix(vec3(.051,.082,.088),vec3(.112,.071,.036),sparkle)*(.73*grazing84+sheen84);
  c*=1.+mask*(.118*(sparkle-.5)-.108*seam+.071*ridge);
  c+=mix(vec3(.63,.85,.91),vec3(1.,.81,.43),k==10.?1.:0.)*flash*mask*(.045+.26*sparkle)*(.63+.52*ridge);
  float glint=pow(max(0.,dot(plate,normalize(l+1.75*v))),18.);
@@ -1171,6 +1180,8 @@ void main(){
  float spec=pow(max(0.,dot(n,normalize(l+v))),34.)*(1.-.51*softness);
  float rim=pow(max(0.,1.-abs(dot(n,v))),3.);
  float crest=rippleAt(P);
+ float catch84=max(0.,dot(n,l));
+ crest*=.87+.27*catch84+.24*max(0.,crest)*catch84;
  if(m==10.){
  // World-space light follows the animated surface. Scale detail stays
  // attached to the skin even as the fish turns and banks.
@@ -1252,6 +1263,9 @@ void main(){
   c=mix(c,dye*(.84+.18*a+.13*vein+.1*backlight),(.37-.19*margin)*(1.-.48*vein));
  }
  if(dye77>.5&&skin77.x>0.)c=tint77(c,n,v,fiber,.76+.22*a+.14*fiber+.09*ribs,.11*spec);
+ float tissue84=smoothstep(.05,.86,thin)*(1.-.59*clamp(fiber,0.,1.));
+ float through84=pow(max(0.,dot(-v,l)),2.)+.28*(1.-abs(dot(n,l)));
+ c+=tissue84*through84*(.13*c+vec3(.035,.024,.013))*(species==11.?.43:1.);
  }else if(m==12.){
  c=C+.19*spec;if(species==11.&&Q.y<2.)c*=.56+.34*max(0.,n.y);
  if(species==10.&&Q.y<=1.)c=C*(.61+.32*max(0.,dot(n,l))+.14*n.y)+.21*spec+.05*rim; if(species>=10.&&Q.y>1.25&&Q.y<1.75){
@@ -1326,15 +1340,20 @@ void main(){
  float reach=min(5.,mirrored?firstLeg:pathLength);
  vec3 q=entry+.5*reach*dir;
  vec2 hood=q.xz+(4.92-q.y)*keySlope;
+ // Integrate refracted lamp intensity and depth attenuation along the
+ // actual underwater segment, including the first leg of a reflection.
  float glow=0.;
- for(int i=0;i<3;i++){
- vec3 pt=entry+dir*(reach*(float(i)+.5)/3.);
- vec2 beam=pt.xz+(4.92-pt.y)*keySlope;
- glow+=smoothstep(.52,.87,noise(beam*vec2(.71,.45)+.026*vec2(sin(t*.23),cos(t*.31))));
+ float phase84=.48+.52*pow(max(0.,dot(-dir,l)),3.);
+ for(int i=0;i<5;i++){
+  float dist84=reach*(float(i)+.5)*.2;
+  vec3 pt=entry+dir*dist84;
+  vec2 beam=pt.xz+(4.92-pt.y)*keySlope;
+  float lit84=1.-smoothstep(.23,1.14,abs(beam.y+.28)/ZD);
+  float column84=pool(beam,1.65+.21*dist84);
+  float fade84=exp(-.13*(dist84+max(0.,4.92-pt.y)));
+  glow+=lit84*fade84*(.16+max(0.,column84)*1.7)*smoothstep(.12,1.25,pt.y);
  }
- c+=vec3(.007,.014,.016)*glow*smoothstep(.5,4.,reach);
- float dust=pool(hood,2.)+.47*pool(hood+.17*reach*(dir.xz-keySlope*dir.y),2.);
- c+=vec3(.023,.069,.083)*smoothstep(.4,4.,reach)*max(0.,dust)*smoothstep(.4,3.,q.y);
+ c+=vec3(.018,.066,.078)*phase84*glow*reach*.2;
  }
  // Object-space fibres on undeformed surfaces follow the fins and leaves.
  if(paint73.x>.5){
@@ -2452,10 +2471,10 @@ function swim49(f,target,dt,response){
  const fins=max(0,v-target)*response*(.34+.66*f.fin49)*(.74+.52*paddle);
  const hydro=f.finLoad66;
  const c=f.cruise68;
- const active=c.free?0:(1+c.push)*(1+.085*f.motor70.pace)*(1+f.style83.trim);
+ const active=c.free?0:(1+c.push)*(1+.085*f.motor70.pace)*(1+f.style83.trim+.085*f.brain84.gain[0]);
  const resistance=drag*(f.pelvic79?1+.044*f.pelvic79.drag:1)*(1-.22*c.glide)*(1+.26*(f.tail69.area-1));
  const launch78=!f.gold&&f.dartTime>=0?f.skill78.burst:1;
- const force=forceScale*(active*thrust*launch78*(.38+.62*hydro.drive*hydro.gain)-resistance*v-fins*(.55+.45*hydro.stop)*(1+.14*f.motor70.handling));
+ const force=forceScale*(active*thrust*launch78*(.38+.62*hydro.drive*hydro.gain)-resistance*v-fins*(.55+.45*hydro.stop+.09*f.brain84.gain[2])*(1+.14*f.motor70.handling));
  f.speed=clamp(v+force*dt/f.mass49,0,max(v,target*1.12+.015));
  if(dt>0&&c.free&&v>.12&&target>=v&&f.speed>0){
   const observed=clamp(-Math.log(f.speed/v)/dt,.15,1.8);
@@ -2524,6 +2543,7 @@ function cushion59(a,b,dt){
   if(dv>best){best=dv;nx=x;ny=y;nz=z;aa=q[3]*z-q[5]*x;ab=r[3]*z-r[5]*x}
  }
  if(!best)return;
+ if(best>dt*1.8){warn84(a,b);warn84(b,a)}
  const w=b.mass49/(a.mass49+b.mass49);
  kick49(a,nx,ny,nz,best*w,aa*.52);
  kick49(b,nx,ny,nz,-best*(1-w),ab*.52);
@@ -3924,7 +3944,7 @@ function info75(){
  if(!e||!$('#read75'))return;
  let pct=v=>Math.round(v*1000)/10+'%';
  $('#read75').innerHTML='<div class="age74"><b>'+stamp74(e.time)+'</b> active time<br><small>Fish stay safe at every nutrient level.</small></div>'+local83.chart()+'<dl>'+[
- ['Water grid',water83.stats.cells+' cells · '+water83.stats.hz+' Hz'],['Peak wake flow',water83.stats.peak.toFixed(3)+' units/s'],['Ammonia',e.nh.toFixed(4)],['Nitrite',e.no2.toFixed(4)],['Nitrate',e.no3.toFixed(4)],
+ ['Water grid',water83.stats.cells+' cells · '+water83.stats.hz+' Hz'],['Refined cells',water83.stats.refined+' × 8 samples'],['Peak wake flow',water83.stats.peak.toFixed(3)+' units/s'],['Ammonia',e.nh.toFixed(4)],['Nitrite',e.no2.toFixed(4)],['Nitrate',e.no3.toFixed(4)],
  ['Front glass film',pct(e.cover[0])],['Back glass film',pct(e.cover[1])],['Side glass film',pct((e.cover[2]+e.cover[3])/2)],['Underwater growth',pct(e.cover[4])],
  ['Fish algae bites',e.fish],['Snail grazing',e.snails.toFixed(5)],['Fish droppings',e.drops],['Snail droppings',e.small],['Shed leaves',e.falls],['Regrowing leaves',e.regen.length],['Current growth',Math.round(100*clamp(clamp(lampRGB[1]*1.1-.43*dusk,.035,1)*(.09+.91*e.no3/(.19+e.no3)),.008,1))+'% of maximum'],['Visible debris',pool75.length+' / 384']
  ].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>';
@@ -4677,7 +4697,7 @@ function offer81(f,origin,gravel){
   if(g===f||g===origin||!s||s.next>clock||s.watch||s.trial||g.nap||g.fry||g.escape||g.meal||g.dig||g.graze||g.visit||g.trailer||g.event||g.alertMark&&clock<g.alertUntil)continue;
   const d=hypot(g.p[0]-f.p[0],g.p[1]-f.p[1],g.p[2]-f.p[2]);
   if(d<.56*(f.size+g.size)||d>3.2||!canSpot(g,f.p))continue;
-  const curiosity=.18+.39*g.traits[1]+.12*g.mind.appetite+.12*min(1,g.friends[f.i])+.3*s.trust[f.i];
+  const curiosity=.18+.39*g.traits[1]+.12*g.mind.appetite+.12*min(1,g.friends[f.i])+.3*s.trust[f.i]+preference84(g,f.i);
   if(s.r()>curiosity)continue;
   const rank=(curiosity+.34*s.r())/(.8+d);
   if(rank>value){value=rank;best=g}
@@ -4695,6 +4715,8 @@ function testSocial81(f,dt){
    (f.p[0]-a.site[0])**2+(f.p[1]-a.site[1])**2+(f.p[2]-a.site[2])**2<2.25;
   if(hit||clock>a.end){
    const i=a.leader.i;
+   f.brain84.attempt[i]++;
+   if(hit){f.brain84.success[i]++;a.leader.brain84.lead=clock+22}
    s.trust[i]=clamp(s.trust[i]+(hit?.28:-.085)-.13*s.trust[i],-.7,1);
    if(hit){cue80(f,'Found something after watching '+a.leader.name);
     tell81(f.name+' found something after watching '+a.leader.name)}
@@ -4715,14 +4737,15 @@ function testSocial81(f,dt){
  f.event={type:'curiosity81',start,end:clock+1.8+1.1*s.r(),mark,action:'Checking on '+b.name};
  s.next=clock+13+12*s.r();s.trial={leader:b,start,end:start+7,site:b.p.slice()};
  cue80(f,'Went to see what caught '+b.name+'’s attention');
- tell81(w.origin.name+' → '+b.name+' → '+f.name+' · '+(w.gravel?'gravel':'feeding'));
+ tell81((w.path||[w.origin.i,b.i]).concat(f.i).map(i=>school[i].name).join(' → ')+' · '+(w.gravel?'gravel':'feeding'));
+ relay84(f,w);
 }
 
 function noticeBite(eater){
  for(let f of school){
  if(f===eater||f.fry||f.meal||clock<f.alertUntil||f.mind.appetite<.23)continue;
  let d=hypot(...sub(f.p,eater.p));
- if(d>3.35||f.sightR()>.23+.55*f.traits[1]+.24*f.social81.trust[eater.i]||!canSpot(f,eater.p))continue;
+ if(d>3.35||f.sightR()>.23+.55*f.traits[1]+.24*f.social81.trust[eater.i]+preference84(f,eater.i)||!canSpot(f,eater.p))continue;
  f.alertAt=clock+.18+.15*d+.48*f.sightR();f.alertUntil=f.alertAt+2.8;
  f.alertSource80=eater.i;f.alertMark=eater.p.slice()
  }
@@ -5080,7 +5103,7 @@ function decide(f){
  function consider(value,mark,action,lasting,type){
  if(value>high&&hypot(...sub(mark,f.p))>.4){high=value;choice={mark,action,start:clock,end:clock+lasting,type}}
  }
- decide74(f,consider);find75(f,consider);
+ company84(f,consider);decide74(f,consider);find75(f,consider);
  if(m.stamina<.27&&f.speed<1.15){
  f.rest=1;f.next=clock+1.8+2.9*r();f.action='Resting after a swim';return
  }
@@ -6123,7 +6146,7 @@ const water83=(()=>{
   const vector=()=>new Float32Array(n*3);
   xyz=vector();base=vector();u=vector();tmp=vector();face=vector();
   wet=new Uint8Array(n);damp=new Float32Array(n);div=new Float32Array(n);p=new Float32Array(n);
-  wait=peak=ticks=residual=0;hz=10;
+  wait=peak=ticks=residual=0;hz=10;prepare84();
   for(let i=0;i<n;i++){
    const k=i*3,x=xyz[k]=(i%nx+.5)/inv[0]-6,y=xyz[k+1]=((i%plane/nx|0)+.5)/inv[1],z=xyz[k+2]=((i/plane|0)+.5)/sz-ZD;
    if(y<base45(x,z)||distanceTo(rigid,x,y,z)<.03)continue;
@@ -6142,18 +6165,78 @@ const water83=(()=>{
  }
  function add(x,y,z){
   if(!ticks)return;
-  sample(x,y,z);
+  sample(x,y,z);shear84(x,y,z);
   flowX+=q[0]*clamp((6-abs(x))*3,0,1);flowY+=q[1]*clamp(min(y,5-y)*3,0,1);flowZ+=q[2]*clamp((ZD-abs(z))*3,0,1)
  }
  function open(i,a){
   return wet[i+step[a]]&&(a===2||(a===0?i%nx<nx-1:i%plane<plane-nx))
  }
+ // Split high-activity cells into eight sampling volumes. Transfer their
+ // mean impulse to the pressure solve and retain decaying local shear.
+ let level84,detail84,power84,wet84,refined84=0;
+ function prepare84(){
+  level84=new Uint8Array(n);power84=new Float32Array(n);
+  detail84=new Float32Array(n*24);wet84=new Uint8Array(n*8);refined84=0
+ }
+ function mark84(h){
+  power84.fill(0);refined84=0;
+  wake81.mark((x,y,z,strength)=>{
+   let i=Math.floor((x+6)*inv[0]),j=Math.floor(y*inv[1]),k=Math.floor((z+ZD)*inv[2]);
+   if(i<0||i>=nx||j<0||j>=ny||k<0||k>=nz)return;
+   const id=i+nx*j+plane*k;
+   power84[id]+=strength;
+   if(hz===10)for(let a=0;a<3;a++){
+    let d=step[a];
+    if(open(id,a))power84[id+d]+=.26*strength;
+    if(id>=d&&open(id-d,a))power84[id-d]+=.26*strength
+   }
+  });
+  for(let i=0;i<n;i++)if(wet[i]){
+   let prev=level84[i];
+   level84[i]=power84[i]>(hz===10?.011:.032)?Math.round(.6/h):max(0,prev-1);
+   if(level84[i])refined84++;else if(prev)detail84.fill(0,i*24,i*24+24)
+  }
+ }
+ function refine84(i,x,y,z,h){
+  const offset=i*24,decay=Math.exp(-h*(3.1+damp[i]));
+  let sx=0,sy=0,sz=0;
+  for(let j=0;j<8;j++){
+   let X=x+(j&1?.25:-.25)/inv[0],Y=y+(j&2?.25:-.25)/inv[1],Z=z+(j&4?.25:-.25)/inv[2];
+   let k=offset+j*3,id=i*8+j;
+   if(!wet84[id])wet84[id]=Y>base45(X,Z)&&distanceTo(rigid,X,Y,Z)>.025?1:2;
+   if(wet84[id]===2)continue;
+   flowX=flowY=flowZ=0;wake81.sample(X,Y,Z);
+   sx+=flowX;sy+=flowY;sz+=flowZ;
+   detail84[k]=decay*detail84[k]+h*flowX;
+   detail84[k+1]=decay*detail84[k+1]+h*flowY;
+   detail84[k+2]=decay*detail84[k+2]+h*flowZ
+  }
+  sx/=8;sy/=8;sz/=8;
+  for(let j=0;j<8;j++)if(wet84[i*8+j]===1){
+   let k=offset+j*3;
+   detail84[k]-=h*sx;detail84[k+1]-=h*sy;detail84[k+2]-=h*sz
+  }
+  flowX=sx;flowY=sy;flowZ=sz
+ }
+ function shear84(x,y,z){
+  let a=(x+6)*inv[0],b=y*inv[1],c=(z+ZD)*inv[2];
+  if(a<0||b<0||c<0||a>=nx||b>=ny||c>=nz)return;
+  let i=(a|0)+nx*(b|0)+plane*(c|0);
+  if(!level84[i])return;
+  a%=1;b%=1;c%=1;
+  const fade=.68*min(1,4*min(a,1-a,b,1-b,c,1-c));
+  a=clamp(a*2-.5,0,1);b=clamp(b*2-.5,0,1);c=clamp(c*2-.5,0,1);
+  for(let j=0;j<8;j++){
+   const k=i*24+j*3,s=fade*(j&1?a:1-a)*(j&2?b:1-b)*(j&4?c:1-c);
+   q[0]+=s*detail84[k];q[1]+=s*detail84[k+1];q[2]+=s*detail84[k+2]
+  }
+ }
  function solve(h){
-  ticks++;face.fill(0);div.fill(0);p.fill(0);
+  mark84(h);ticks++;face.fill(0);div.fill(0);p.fill(0);
   for(let i=0;i<n;i++)if(wet[i]){
    const k=3*i,x=xyz[k],y=xyz[k+1],z=xyz[k+2];
    sample(x-h*(base[k]+u[k]),y-h*(base[k+1]+u[k+1]),z-h*(base[k+2]+u[k+2]));
-   flowX=flowY=flowZ=0;wake81.sample(x,y,z);
+   if(level84[i])refine84(i,x,y,z,h);else{flowX=flowY=flowZ=0;wake81.sample(x,y,z)}
    const drag=Math.exp(-damp[i]*h);
    for(let a=0;a<3;a++){
     let lap=0;
@@ -6195,7 +6278,7 @@ const water83=(()=>{
   hz=adaptive&&fps>0&&fps<26?5:10;wait+=dt;
   if(wait+1e-9>=1/hz){solve(1/hz);wait-=1/hz}
  }
- return {reset,add,tick,get stats(){return {ticks,hz,peak,residual,cells:n}}}
+ return {reset,add,tick,get stats(){return {ticks,hz,peak,residual,cells:n,refined:refined84}}}
 })();
 let lag83=0,active83=0;
 function advance83(elapsed){
@@ -6321,7 +6404,9 @@ const wake81=(()=>{
    if(!f.cue80||clock-f.cue80.when>5)cue80(f,'Adjusted to the wake of '+school[source].name)
   }
  }
- return {reset,advance,sample,sense,get count(){return used}}
+ return {reset,advance,sample,sense,mark(visit){
+  for(let i=0;i<school.length*perFish;i++){const a=rings[i];if(a.age<1.22)visit(a.x,a.y,a.z,a.power)}
+ },get count(){return used}}
 })();
 function updateJets(dt){
  wake81.advance(dt);water83.tick(dt);
@@ -6782,6 +6867,122 @@ function lite79(a,f,depth){
 
 // Each swimmer calibrates continuous thrust trim against observed speed
 // error in clear water. Independent of the discrete motor policy.
+// Small online feedback network. Inputs: speed error, load, desired turn,
+// yaw, braking demand and fin effort. Three outputs adjust actuator gains.
+function brain84(f){
+ const random=rng(seed^Math.imul(17239,f.i+1)),row=()=>new Float64Array(34);
+ return {w:Float64Array.from({length:63},(_,i)=>i<42?(random()-.5)*.83:0),
+ x:new Float64Array(6),h:new Float64Array(6),y:new Float64Array(3),gain:new Float64Array(3),
+ seen:row(),avoid:row(),attempt:row(),success:row(),cool:row(),lead:0,
+ time:0,trained:0,elapsed:0,baseline:[0,0,0,0],part:[0,0,0,0],bins:[],next:0}
+}
+function infer84(f,dt,diff,ok){
+ const b=f.brain84,{x,h,y,w,gain}=b;
+ b.active=ok;
+ if(ok){
+  x[0]=clamp(((f.motor70.goal||0)-f.speed)/.7,-1,1);x[1]=f.flowWork;
+  x[2]=min(1,abs(diff));x[3]=min(1,abs(f.omega)*.5);x[4]=f.fin49;x[5]=min(1,f.finLoad);
+  for(let i=0;i<6;i++){
+   let v=w[i*7+6];for(let j=0;j<6;j++)v+=w[i*7+j]*x[j];h[i]=Math.tanh(v)
+  }
+  for(let i=0;i<3;i++){
+   let v=w[48+i*7];for(let j=0;j<6;j++)v+=w[42+i*7+j]*h[j];y[i]=Math.tanh(v)
+  }
+ }
+ for(let i=0;i<3;i++)gain[i]+=((ok?y[i]:0)-gain[i])*(1-Math.exp(-dt*6))
+}
+function feedback84(f,dt){
+ const b=f.brain84,{x,h,y,w}=b,m=f.motor70;
+ if(!b.active||!m.active||f.cruise68.free||f.load59>.08||!Number.isFinite(m.goal))return;
+ b.trained+=dt;
+ const error=clamp((m.goal-f.speed)/max(.18,m.goal),-1,1);
+ const yaw=clamp((m.angle-f.h)*Math.sign(m.angle-f.oldH),-.55,.55);
+ // Backpropagate bounded tracking errors. No change to collision forces.
+ let a=(clamp(error*1.45-.055*f.finLoad,-1,1)-y[0])*(1-y[0]*y[0]);
+ let d=(clamp(2*yaw-.2*x[3],-1,1)-y[1])*(1-y[1]*y[1])*min(1,4*x[2]);
+ let c=(-error-y[2])*(1-y[2]*y[2])*min(1,4*x[4]);
+ const eta=.095*dt;
+ for(let j=0;j<6;j++){
+  let g=eta*(a*w[42+j]+d*w[49+j]+c*w[56+j])*(1-h[j]*h[j]);
+  for(let k=0;k<7;k++)w[7*j+k]=clamp(w[7*j+k]+g*(k===6?1:x[k]),-2,2)
+ }
+ for(let i=0;i<3;i++)for(let j=0;j<7;j++){
+  let id=42+i*7+j;w[id]=clamp(w[id]+eta*(i===0?a:i===1?d:c)*(j===6?1:h[j]),-2,2)
+ }
+}
+function record84(f,dt){
+ const b=f.brain84,p=f.p,d=hypot(p[0]-f.prevX,p[1]-f.prevY,p[2]-f.prevZ);
+ const moving=d>.08*dt&&d<6*dt&&!f.escape&&!f.dig&&!f.visit&&!f.graze&&!f.nap;
+ b.time+=dt;b.elapsed+=dt;
+ if(moving){
+  const cost=f.cruise68.cost*dt,free=f.cruise68.free?dt:0;
+  let a=b.part;a[0]+=dt;a[1]+=d;a[2]+=cost;a[3]+=free;
+  if(b.time<=300.00001){a=b.baseline;a[0]+=dt;a[1]+=d;a[2]+=cost;a[3]+=free}
+ }
+ if(b.elapsed>=60-1e-8){b.bins.push(b.part);if(b.bins.length>12)b.bins.shift();b.part=[0,0,0,0];b.elapsed=0}
+ if(clock<b.next)return;
+ b.next=clock+.5;
+ for(const g of school)if(g!==f){
+  const i=g.i,r=(g.p[0]-p[0])**2+(g.p[1]-p[1])**2+(g.p[2]-p[2])**2;
+  b.avoid[i]*=.9983;b.seen[i]*=.99983;
+  if(r<3.1&&cos(g.h-f.h)>.74&&g.speed>.08&&moving&&!f.feeding&&!g.feeding)b.seen[i]+=.017*(1-b.seen[i])
+ }
+}
+function warn84(f,g){
+ const b=f.brain84,i=g.i;
+ if(clock>b.cool[i]){b.avoid[i]+=.19*(1-b.avoid[i]);b.cool[i]=clock+3}
+}
+function preference84(f,i){
+ const b=f.brain84;
+ return .35*b.seen[i]-.53*b.avoid[i]+.23*b.success[i]/(2+b.attempt[i])
+}
+function company84(f,consider){
+ if(f.fry||f.escape||f.nap||f.feeding)return;
+ for(const g of school){
+  if(g===f||g.fry||g.nap||g.escape||g.speed<.1)continue;
+  const rating=preference84(f,g.i)+(clock<g.brain84.lead?.17:0);
+  if(rating<.08)continue;
+  let d=hypot(...sub(g.p,f.p));
+  if(d<1.25||d>3.9||!canSpot(f,g.p))continue;
+  let mark=mix(g.p,f.p,.29);
+  if(space(...mark)>f.bodyW+.1)consider(.29+.3*f.traits[1]+rating,mark,'Joining '+g.name,3.2,'friend')
+ }
+}
+// A relay requires a new visible swimmer at every hop. Visited fish cannot
+// rejoin a chain, and each observer can pass the cue to one neighbour.
+function relay84(f,w){
+ const path=w.path||[w.origin.i,w.leader.i],chain=path.concat(f.i);
+ if(chain.length>=6)return;
+ let best=null,high=0;
+ for(const g of school){
+  const s=g.social81;
+  if(chain.includes(g.i)||g.fry||s.next>clock||s.watch||s.trial||g.event||g.nap||g.dig||g.meal||g.escape||g.graze||g.visit||g.trailer)continue;
+  const d=hypot(...sub(g.p,f.p));
+  if(d>2.9||d<.52*(f.size+g.size)||!canSpot(g,f.p))continue;
+  const score=(.18+.41*g.traits[1]+preference84(g,f.i)+.23*s.trust[f.i])/(1+.18*d);
+  if(score>high&&s.r()<score){best=g;high=score}
+ }
+ if(best){
+  let s=best.social81;s.watch={path:chain,leader:f,origin:w.origin,gravel:w.gravel,at:clock+.36+.39*s.r(),pos:f.p.slice()};s.next=clock+7
+ }
+}
+function save84(f){
+ const b=f.brain84;
+ return {w:Array.from(b.w),seen:[...b.seen],avoid:[...b.avoid],attempt:[...b.attempt],success:[...b.success],
+ time:b.time,trained:b.trained,baseline:b.baseline.slice(),part:b.part.slice(),elapsed:b.elapsed,bins:b.bins.map(a=>a.slice())}
+}
+function valid84(b){
+ const ok=(v,cap=1e11)=>Number.isFinite(v)&&v>=0&&v<=cap;
+ const vec=(a,n,cap)=>Array.isArray(a)&&a.length===n&&a.every(v=>ok(v,cap));
+ return b&&Array.isArray(b.w)&&b.w.length===63&&b.w.every(x=>Number.isFinite(x)&&abs(x)<=2)&&
+ vec(b.seen,34,1)&&vec(b.avoid,34,1)&&vec(b.attempt,34)&&vec(b.success,34)&&b.success.every((v,i)=>v<=b.attempt[i])&&
+ ok(b.time)&&ok(b.trained)&&ok(b.elapsed,60)&&vec(b.baseline,4)&&vec(b.part,4)&&Array.isArray(b.bins)&&b.bins.length<=12&&b.bins.every(a=>vec(a,4))
+}
+function load84(f,data){
+ const b=f.brain84=brain84(f);if(!valid84(data))return;
+ for(const k of ['w','seen','avoid','attempt','success'])b[k].set(data[k]);
+ b.time=data.time;b.trained=data.trained;b.elapsed=data.elapsed;b.baseline=data.baseline.slice();b.part=data.part.slice();b.bins=data.bins.map(a=>a.slice())
+}
 function style83(){
  return {w:[0,0,0,0],trim:0,seconds:0,zones:Array(8).fill(0),spot:null,quality:0}
 }
@@ -6810,20 +7011,22 @@ function train83(f,dt){
 }
 function learned83(f){
  const {w,seconds,zones,spot,quality}=f.style83;
- return {w:[...w],seconds,zones:[...zones],spot,quality,trust:[...f.social81.trust]}
+ return {brain84:save84(f),w:[...w],seconds,zones:[...zones],spot,quality,trust:[...f.social81.trust]}
 }
 function valid83(a){
  const vector=(v,n,k)=>Array.isArray(v)&&v.length===n&&v.every(x=>Number.isFinite(x)&&abs(x)<=k);
- return a&&vector(a.w,4,.12)&&vector(a.trust,34,1)&&vector(a.zones,8,1)&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<=1e8&&Number.isFinite(a.quality)&&a.quality>=0&&a.quality<=1&&
+ return a&&(a.brain84===undefined||valid84(a.brain84))&&vector(a.w,4,.12)&&vector(a.trust,34,1)&&vector(a.zones,8,1)&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<=1e8&&Number.isFinite(a.quality)&&a.quality>=0&&a.quality<=1&&
  (!a.spot||vector(a.spot,3,8)&&abs(a.spot[0])<6&&a.spot[1]>.6&&a.spot[1]<4.3&&abs(a.spot[2])<ZD)
 }
 function restore83(f,a){
+ load84(f,a?.brain84);
  f.style83=style83();f.social81.trust.fill(0);
  if(!valid83(a))return;
  Object.assign(f.style83,{w:a.w.slice(),seconds:a.seconds,zones:a.zones.slice(),spot:a.spot?.slice()||null,quality:a.quality});
  f.social81.trust.set(a.trust)
 }
 function initLife(f){
+ f.brain84=brain84(f);
  f.style83=style83();
  f.pelvic79=!f.gold&&f.k===1?pelvic79():null;
  f.skill78=f.gold?null:skill78(f);
@@ -7369,7 +7572,8 @@ function step(dt,active75=dt){
  const motor=f.motor70;
  const safe70=!fast&&!f.nap&&!f.meal&&!f.event&&clock>=f.alarmEnd&&brake>.82&&lane>.63&&f.load59<.08&&f.brace59<.04&&f.dartTime<0&&(!hover||f.speed>.13);
  effort70(f,dt,pull,diff,safe70,brake<.99||lane<.91||dist<size*1.4||clock-f.contact<.7,hover||f.fin49>.15||f.speed>pace*1.16);
- finTurn(f,dt,clamp(intent*(1+.105*motor.handling),-1,1),hypot(cruising,finSpeed),limit);
+ infer84(f,dt,diff,safe70);
+ finTurn(f,dt,clamp(intent*(1+.105*motor.handling+.09*f.brain84.gain[1]),-1,1),hypot(cruising,finSpeed),limit);
  // Occasionally bank alongside nearby cover. Leave separation in
  // charge of position so an inspection cannot push through a branch.
  if(clock>f.brushAt&&!f.fry&&!hover&&!fast&&!f.event&&!f.trailer&&f.speed>.15&&f.speed<.78){
@@ -7440,7 +7644,7 @@ function step(dt,active75=dt){
  f.scull+=(.36*abs(f.rudder)-.28*f.scull)*dt*4
  }
  f.scull+=((f.ranchu?.15+.13*abs(f.curve):f.oranda?.062:0)+.55*f.fin49+(f.nap?.24:hover?.61:.11)+.21*f.flowWork+(k===1||k===3?.27:0)+.17*pull-f.scull)*(1-Math.exp(-dt*10));
- power*=1+.085*motor.pace;
+ power*=1+.085*motor.pace+.07*f.brain84.gain[0];
  power*=1-.76*f.cruise68.glide+.41*f.cruise68.push;
  f.fluke+=(power*(1-.39*f.load59)-f.fluke)*(1-Math.exp(-dt*(k===7?17:6+5*drive+3*coast)));
  f.beat=(f.beat+dt*(1-.41*f.cruise68.glide+.19*f.cruise68.push)*sqrt(f.stiff44)*(2.28+f.fluke*(6.3-2.1*big)+drive*11)*frequency*f.rhythm)%(T*5);
@@ -7472,7 +7676,7 @@ function step(dt,active75=dt){
  if(feng50)for(const f of school)trail57(f,dt);
  resolve(false,dt);
  if(dt>0)for(let f of school){
- finishArc(f,dt);limitVisitTravel(f,dt);train83(f,dt);outcome70(f,dt);score71(f,dt);
+ finishArc(f,dt);limitVisitTravel(f,dt);train83(f,dt);feedback84(f,dt);record84(f,dt);outcome70(f,dt);score71(f,dt);
  let travel=hypot(f.p[0]-f.prevX,f.p[2]-f.prevZ)/dt;
  f.travelRate=mixTravel(f.travelRate??travel,travel,dt);checkProgress(f,dt)
  }
@@ -8967,6 +9171,7 @@ function draw(now){
  if(!line.hidden){let label=f.name+' · '+(f.state||f.action||'Exploring');if(line.textContent!==label)line.textContent=label}
  }
  }
+ if(!panel.hidden&&now>refresh84&&$('#observed84')&&school[selected]){refresh84=now+1000;$('#observed84').innerHTML=observation84(school[selected])}
  if(!panel.hidden&&$('#state')&&now-stateTick>300){stateTick=now;
  for(let key of ['sift','leaf','glass'])if($('#'+key)?.dataset.wait&&(key==='sift'?sifter:grazer&&grazer.graze.glass===(key==='glass'))){$('#'+key).click();requestAnimationFrame(draw);return}
  if($('#brush')?.dataset.wait&&brushFish){$('#brush').click();requestAnimationFrame(draw);return}
@@ -8991,9 +9196,57 @@ function closePanel(){airRequest=false;siftRequest=false;grazeRequest="";panel.h
 function openPanel(h,html){airRequest=false;panel.hidden=false;wake();toast.style.opacity=0;panel.innerHTML='<button class="close" aria-label="Close">×</button><h2>'+h+'</h2>'+html;$('.close').onclick=closePanel}
 function button(k,fn){$('#'+k).onclick=fn}
 function options(list,n){return list.map((s,i)=>'<option '+(i===n?'selected':'')+' value="'+i+'">'+s+'</option>').join('')}
+let refresh84=0;
+function observation84(f){
+ const b=f.brain84,rows=b.bins.slice(-5),now=[0,0,0,0],base=b.baseline;
+ for(const r of rows)for(let k=0;k<4;k++)now[k]+=r[k];
+ const comparable=b.time>=600&&now[0]>=30&&base[0]>=30&&now[1]>1&&base[1]>1;
+ const change=(v,k)=>v==null?'—':(v>0?'+':'')+v.toFixed(1)+k;
+ const fuel=a=>a[1]>.01?a[2]/a[1]:null,glide=a=>a[0]>.01?a[3]*100/a[0]:null;
+ const metric=(label,val)=>'<dt>'+label+'</dt><dd>'+val+'</dd>';
+ const name=i=>esc74(school[i].name);
+ let best=-1,guide=-1,followers=0;
+ for(const g of school)if(g!==f){
+  const i=g.i;
+  if(b.seen[i]>.035&&(best<0||b.seen[i]>b.seen[best]))best=i;
+  if(b.attempt[i]&&(guide<0||b.attempt[i]>b.attempt[guide]))guide=i;
+  if(g.brain84.attempt[f.i])followers++
+ }
+ let data=b.bins.map(fuel),scale=max(.1,...data.filter(Number.isFinite));
+ const plot=Array.from({length:12},(_,i)=>{
+  const value=data[i],bar=value==null?2:max(3,Math.round(50*value/scale));
+  return '<span style="height:'+bar+'px;background:'+(value==null?'#366069':i===data.length-1?'#ffd89b':'#76d9c1')+';border-radius:3px 3px 0 0"></span>'
+ }).join('');
+ return '<div class="age74"><b>'+stamp74(b.time)+'</b> observed<br>'+stamp74(b.trained)+' of motor practice</div>'+
+ '<h3>Swimming effort</h3><small>Relative effort per distance · one bar per completed minute</small>'+
+ '<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:56px;margin:6px 0">'+plot+'</div>'+
+ '<small>'+(data.length?'Last '+data.length+' min · gold marks the latest reading':'Collecting the first minute…')+'</small>'+
+ '<dl>'+metric('Effort per distance',fuel(now)?.toFixed(2)??'—')+metric('Time coasting',glide(now)==null?'—':glide(now).toFixed(1)+'%')+
+ metric('Moving sample',Math.round(now[0])+' s')+'</dl>'+
+ (comparable?'<small>First five minutes vs. latest five</small><dl>'+metric('Effort change',change((fuel(now)/fuel(base)-1)*100,'%'))+metric('Coasting change',change(glide(now)-glide(base),' pts'))+'</dl>':
+ '<small>'+(b.time<600?'Comparison starts after 10 minutes.':'Waiting for at least 30 s of movement per window.')+'</small>')+
+ '<h3>Social life</h3><dl>'+metric('Familiar swimmer',best<0?'Still observing':name(best))+metric('Most investigated',guide<0?'—':name(guide))+
+ metric('Finds after looking',guide<0?'—':b.success[guide]+' of '+b.attempt[guide])+metric('Distinct followers',followers)+
+ metric('Quiet spot',f.style83.spot?esc74(zone74(region74(f.style83.spot))):'Exploring')+'</dl>'+
+ '<small>A find is a bite, graze or gravel sample near the cue within seven seconds. Followers are fish that investigated this swimmer at least once.</small>'
+}
+function show84(i){
+ selected=i;
+ openPanel('Observation log','<section id="j74"><label for="subject84">Individual fish</label><select id="subject84">'+options(school.map(f=>esc74(f.name+' · '+breed50(f))),i)+'</select><div id="observed84"></div><details><summary>How to read the log</summary><small>The clock counts simulated time. Effort and coasting cover the last five completed minutes, or fewer while the log fills. Resting and feeding visits are excluded. Lower effort per distance can reflect currents, activity or practice. These are simulation estimates. The graph rescales as readings arrive. Swimming memory saves this log.</small></details><div class="row"><button id="back84">Back to fish</button><button id="save84">Export data</button></div></section>');
+ panel.scrollTop=0;$('#observed84').innerHTML=observation84(school[i]);
+ $('#subject84').onchange=e=>show84(+e.target.value);
+ button('back84',()=>meet(i));
+ button('save84',()=>{
+  const fish=school.map(f=>({name:f.name,index:f.i,species:breed50(f),...save84(f)}));
+  const out={tank:archiveKey,units:'Seconds, tank distance, accumulated effort, coasting seconds. Baseline = first five minutes. Bins = completed minutes oldest first. Social arrays use fish index.',fish};
+  download74(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),'Observation-'+archiveKey+'.json')
+ })
+}
 function meet(i){
  selected=i;let f=school[i],[b,s,e,l]=f.traits;
  openPanel('Meet your fish','<label for="list">'+(feng50?'8 gold · 1 black moor':'26 adults · 8 baby guppies')+'</label><select id="list">'+options(school.map(a=>(a.i+1)+' · '+breed50(a)),i)+'</select><label for="nick">Name</label><input id="nick" maxlength="24"><p id="person"></p><small id="state"></small><br><small id="effort68"></small><div style="margin:12px 0;padding:12px 14px;border-radius:14px;background:#0e393e;color:#c6fff3"><b style="font:600 11px system-ui;letter-spacing:1.5px">SWIM OBSERVATIONS</b><div id="watch80" style="white-space:pre-line;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums;margin-top:5px"></div><details><summary style="cursor:pointer;font-size:12px;margin-top:4px">About these numbers</summary><small>Lower is steadier. Depth error compares intended and actual vertical speed. Wobble combines pitch speed and tilt error. Both are relative scores weighted toward the last 30 seconds of free swimming. Compare similar movements. Special actions and close contact can interrupt sampling.</small></details><details style="margin-top:6px"><summary style="cursor:pointer;color:#a2f4d8;font-size:13px">Tank activity · chain reactions</summary><div id="chain81" style="white-space:pre-line;font-size:13px;margin-top:8px;line-height:1.65;overflow-wrap:anywhere"></div><small>Arrows show who drew whose attention. These are the last six observations in this session.</small></details></div><small style="display:block;white-space:pre-line;margin-top:8px" id="study70"></small><p><label><input type="checkbox" id="captions"> Show activity while following</label></p><div class="row"><button id="follow" class="mint">'+(track?'Release camera':'Follow fish')+'</button><button id="next">Next fish</button></div><button id="babies" style="width:100%;margin:0 0 7px">Watch baby fish</button><button id="pair" style="width:100%">Watch a pair</button><button id="airRun" style="width:100%;margin-top:8px">Watch a cory gulp air</button><button id="rise" style="width:100%;margin-top:8px">Watch a surface visit</button><button id="sift">Watch gravel sifting</button><button id="leaf">Watch leaf grazing</button><button id="brush">Watch a fish brush the leaves</button><button id="glass">Watch glass grazing</button>');
+ $('#list').insertAdjacentHTML('afterend','<button id="log84" style="width:100%;color:#a9fbe0;margin-top:8px">Observation log</button>');
+ button('log84',()=>show84(i));
  if(gl){controls77(f);$('#list').insertAdjacentHTML('afterend','<button style="width:100%;margin-top:8px" id="see76">Watch this fish’s POV · 10 s</button>');
  button('see76',()=>{closePanel();toggle76(true);start76(f)})}
  if(log74){$('#list').insertAdjacentHTML('afterend','<button style="width:100%;margin-top:8px" id="bio74">View life history</button>');button('bio74',()=>journal74(1,i))}

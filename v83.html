@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarillion 82 • Living Canvas</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarillion 83 • Living Canvas</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#031119;color:#efffff;font:14px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,nav,aside,#toast{position:fixed;transition:opacity .55s;display:flex;align-items:center;gap:8px}
 header{inset:0 0 auto;padding:22px 3% 60px;background:linear-gradient(#02141bc9,transparent);pointer-events:none}header>*{pointer-events:auto}strong{font:clamp(21px,3vw,32px) Georgia;letter-spacing:-1px;margin-right:auto}small,label{color:#a5cec9;font-size:12px}button,input,select{font:inherit;color:inherit;border:1px solid #bcffff30;background:#06252fcc;border-radius:22px;padding:10px 15px;cursor:pointer;min-height:40px}button:hover,button.on{background:#28545c}button:focus-visible{outline:2px solid #abffdc}.mint{background:#a2f4d8;color:#062a2c;font-weight:650}.mint:hover{background:white}nav,aside,#toast{background:#041e26eb;border:1px solid #91ccb944;backdrop-filter:blur(16px);box-shadow:0 10px 36px #0004}nav{bottom:22px;left:50%;transform:translateX(-50%);padding:6px;border-radius:32px;white-space:nowrap;gap:2px}nav button{background:none;border:none}nav button:last-child{color:#acffdf}aside{right:16px;bottom:90px;width:min(346px,94vw);max-height:calc(100% - 112px);overflow:auto;border-radius:22px;display:block;padding:20px}aside[hidden]{display:none}h2{font:24px Georgia;margin:5px 0 14px}p{line-height:1.55;color:#cae1e1;margin:10px 0}label{display:block;margin:14px 0 5px}select,input{width:100%;border-radius:10px;background:#123941}input{cursor:text}#toast{left:50%;transform:translateX(-50%);bottom:94px;padding:9px 18px;border-radius:24px;text-align:center;pointer-events:none;white-space:nowrap;font-size:13px}.away header,.away nav,.away #toast{opacity:0;pointer-events:none}.away header>*{pointer-events:none}.away canvas{cursor:none}#code{font:14px monospace;letter-spacing:1px}.row{display:flex;gap:6px;margin:9px 0}.row>*{flex:1;min-width:0}.close{float:right;padding:4px;width:40px}svg{vertical-align:middle}hr{border:0;border-top:1px solid #fff2;margin:16px 0}
@@ -2112,7 +2112,7 @@ function farWater64(dt){
     X+=power*(forward*c-lateral*s);Z+=power*(forward*s+lateral*c)
    }
    flowX=flowY=flowZ=0;
-   wake81.sample(p[0],p[1]+.68*p[3],p[2]);
+   water83.add(p[0],p[1]+.68*p[3],p[2]);wake81.sample(p[0],p[1]+.68*p[3],p[2]);
    X+=flowX*14;Z+=flowZ*14;
    const gain=.0013*driftGain64;
    p.goalX64=.13*Math.tanh(gain*X/.13);p.goalZ64=.13*Math.tanh(gain*Z/.13)
@@ -2452,7 +2452,7 @@ function swim49(f,target,dt,response){
  const fins=max(0,v-target)*response*(.34+.66*f.fin49)*(.74+.52*paddle);
  const hydro=f.finLoad66;
  const c=f.cruise68;
- const active=c.free?0:(1+c.push)*(1+.085*f.motor70.pace);
+ const active=c.free?0:(1+c.push)*(1+.085*f.motor70.pace)*(1+f.style83.trim);
  const resistance=drag*(f.pelvic79?1+.044*f.pelvic79.drag:1)*(1-.22*c.glide)*(1+.26*(f.tail69.area-1));
  const launch78=!f.gold&&f.dartTime>=0?f.skill78.burst:1;
  const force=forceScale*(active*thrust*launch78*(.38+.62*hydro.drive*hydro.gain)-resistance*v-fins*(.55+.45*hydro.stop)*(1+.14*f.motor70.handling));
@@ -2861,7 +2861,7 @@ function garden50(x,z){
  level(1.59,1.79,.39,.11,slate);level(1.79,1.91,.13,.067,stone);
  level(1.91,2.01,.067,.008,stone)
 }
-function setup(key){
+function setup(key){lag83=active83=0;
  pits45.fill(0);
  tips=[];sifter=grazer=waste=null;siftRequest=false;grazeRequest='';nextCheck=0;
  for(let b of particles){b.life=0;b.g=b.owner=null}
@@ -3539,12 +3539,13 @@ function apply67(f,a){
  if(a.length>=8){f.cruise68.loss=a[6];f.cruise68.practice=a[7]}
 }
 function pack67(){
- return {format:'Aquarillion-swim-1',tank:archiveKey,depth:D46,gold:feng50,fish:school.map(strokes67)}
+ return {format:'Aquarillion-swim-1',tank:archiveKey,depth:D46,gold:feng50,experience83:school.map(learned83),fish:school.map(strokes67)}
 }
 function import67(data){
  if(!data||data.format!=='Aquarillion-swim-1'||data.tank!==archiveKey||data.depth!==D46||data.gold!==feng50||
  !Array.isArray(data.fish)||data.fish.length!==school.length||!school.every((f,i)=>matches67(f,data.fish[i])))return false;
- school.forEach((f,i)=>apply67(f,data.fish[i]));
+ if(data.experience83!==undefined&&(!Array.isArray(data.experience83)||data.experience83.length!==school.length||!data.experience83.every(valid83)))return false;
+ school.forEach((f,i)=>{apply67(f,data.fish[i]);restore83(f,data.experience83?.[i])});
  archive44();return true
 }
 function portable67(){
@@ -3606,11 +3607,106 @@ function create75(){
  return {time:0,sun:0,elapsed:0,plantTime:0,nh:.016,no2:.009,no3:.48,bioA:.62,bioB:.54,gut:.04,solid:.012,shell:.002,plants:.9,filter:0,mud:0,
   feeding:0,fish:0,snails:0,falls:0,drops:0,small:0,nextLeaf:420,nextSnail:720,regen:[],memory:[],bites:school.map(()=>0),cover:[0,0,0,0,0],peak:0}
 }
+// Depth-integrated nutrient masses. Transport exchanges mass between pairs
+// of columns, never with the tank exterior. Chemistry uses relative units.
+const local83=(()=>{
+ const N=96,arr=()=>new Float64Array(N),nh=arr(),nit=arr(),no3=arr(),delta=arr(),shade=arr(),roots=arr(),hours=arr(),need=arr(),rate=arr();
+ const tile=new Uint8Array(6*N75),east=arr(),south=arr(),curl=arr(),psi=arr();
+ let elapsed=0;
+ const index=(x,z)=>clamp(Math.floor(x+6),0,11)+12*clamp(Math.floor(4+4*z/ZD),0,7);
+ const sum=a=>a.reduce((s,v)=>s+v,0);
+ const good=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isFinite(v)&&v>=0&&v<=1e10);
+ function reset(e,data){
+  roots.fill(0);shade.fill(0);elapsed=0;
+  for(let p of plants){
+   let i=index(p[0],p[2]);roots[i]++;
+   for(let j=0;j<N;j++)shade[j]+=max(0,p[3])*.081*Math.exp(-.84*((j%12-i%12)**2+((j/12|0)-(i/12|0))**2))
+  }
+  for(let i=0;i<N;i++)shade[i]=1/(1+shade[i]);
+  for(let i=0;i<tile.length;i++){
+   const k=i/N75|0,x=(i%96)/8|0,z=(i%N75/576)|0;
+   tile[i]=k<2?x+(k?0:84):k<4?(k===2?0:11)+12*(i%96/12|0):x+12*z
+  }
+  for(let [a,v,k] of [[nh,e.nh,'nh'],[nit,e.no2,'nit'],[no3,e.no3,'no3'],[hours,e.plantTime,'hours']]){
+   if(good(data?.[k],N)&&(k==='hours'||abs(sum(data[k])-v)<.0006&&sum(data[k])>0)){a.set(data[k]);if(k!=="hours"&&abs(v-sum(a))>1e-12){let ratio=v/sum(a);for(let i=0;i<N;i++)a[i]*=ratio}}else a.fill(k==='hours'?v:v/N)
+  }
+  for(let s of critters){
+   const m=data?.snails?.[s.i];
+   s.patch83=Array.isArray(m)&&m.length===5&&m.every(Number.isFinite)&&abs(m[0])<6&&m[1]>=0&&m[1]<=5&&m[2]>=0&&m[2]<=1&&m[3]>=0&&m[3]<=1&&m[4]<=e.time?m.slice():null
+  }
+ }
+ function save(){return {nh:[...nh],nit:[...nit],no3:[...no3],hours:[...hours],snails:critters.map(s=>s.patch83||null)}}
+ function transport(dt){
+  elapsed+=dt;if(elapsed<5)return;elapsed%=5;
+  // A bounded donor-cell sweep. A cell can lose at most 4 * .094 per sweep.
+  for(let i=0;i<N;i++){
+   let x=i%12-5.5,z=((i/12|0)-3.5)*ZD/4;
+   streamAt(x,1.12,z);
+   east[i]=clamp(flowX*.17,-.09,.09);south[i]=clamp(flowZ*.68/ZD,-.09,.09)
+  }
+  // Reconstruct closed horizontal circulation from local curl. Otherwise
+  // vertical return flow missing in a column model creates false sinks.
+  psi.fill(0);
+  for(let j=0;j<84;j+=12)for(let i=j;i<j+11;i++)
+   curl[i]=east[i]+south[i+1]-east[i+12]-south[i];
+  for(let r=0;r<10;r++)for(let j=0;j<84;j+=12)for(let i=j;i<j+11;i++)
+   psi[i]=clamp(.25*(curl[i]+(i>j?psi[i-1]:0)+psi[i+1]+(j?psi[i-12]:0)+psi[i+12]),-.045,.045);
+  east.fill(0);south.fill(0);
+  for(let j=0;j<84;j+=12)for(let i=j;i<j+11;i++){
+   let v=psi[i];east[i]+=v;south[i+1]+=v;east[i+12]-=v;south[i]-=v
+  }
+  for(let a of [nh,nit,no3]){
+   delta.fill(0);
+   for(let i=0;i<N;i++)for(let d=1;d<=12;d+=11){
+    let j=i+d;if(j>=N||d===1&&j%12===0)continue;
+    let v=d===1?east[i]:south[i],flux=v*a[v>0?i:j]+.004*(a[i]-a[j]);
+    delta[i]-=flux;delta[j]+=flux
+   }
+   for(let i=0;i<N;i++)a[i]+=delta[i]
+  }
+ }
+ function release(x,z,mass){nh[index(x,z)]+=mass;eco75.nh+=mass}
+ function react(e,days,light){
+  let mean=0;
+  for(let i=0;i<N;i++){
+   let a=min(nh[i],days*2.2*e.bioA*nh[i]/(.046+N*nh[i])),b=min(nit[i],days*2.05*e.bioB*nit[i]/(.035+N*nit[i]));
+   nh[i]-=a;nit[i]+=a-b;no3[i]+=b;
+   let c=N*no3[i],sun=light*shade[i],demand=days*.34*roots[i]/max(38,plants.length)*sun*c/(.22+c)*max(0,1-e.plants/6);
+   let uptake=min(no3[i],demand);no3[i]-=uptake;e.plants+=uptake;
+   let growth=clamp(sun*(.09+.91*c/(.19+c))/(1+.13*max(0,roots[i]-1)),.008,1);
+   hours[i]+=days*86400*growth;mean+=growth;
+   let loss=no3[i]*min(1,days*.035);no3[i]-=loss;e.filter+=loss;
+   rate[i]=light*no3[i]*N/(.17+no3[i]*N);need[i]=0
+  }
+  e.plantTime+=days*86400*mean/N;
+  e.nh=sum(nh);e.no2=sum(nit);e.no3=sum(no3)
+ }
+ function film(e,death){
+  for(let i=0;i<N;i++){
+   let take=min(no3[i],need[i]*.00024);
+   no3[i]-=take;need[i]=need[i]?take/(need[i]*.00024):0
+  }
+  for(let i=0;i<next75.length;i++)grid75[i]=max(0,grid75[i]*(1-death)+next75[i]*need[tile[i]]);
+  e.no3=sum(no3)
+ }
+ function forage(s,n,t){
+  const m=s.patch83;
+  if(n>0&&(!m||n>m[3]*Math.exp((m[4]-t)/600)))s.patch83=[s.p[0],s.p[1],s.along,n,t];
+  else if(m&&t-m[4]>1800)s.patch83=null;
+  else if(m&&s.blade&&t-m[4]>65&&n===0&&abs(s.along-m[2])>.08)s.sign=Math.sign(m[2]-s.along)
+ }
+ function chart(){
+  let lo=min(...no3),hi=max(...no3);
+  let cells=Array.from(no3,v=>'<span style="height:6px;background:hsl('+Math.round(209-48*(v-lo)/max(.000001,hi-lo))+' 57% '+(24+49*(v-lo)/max(.000001,hi-lo))+'%)"></span>').join('');
+  return '<small>Local nitrate · back to front<br>Dim to bright · '+(lo*N).toFixed(4)+' – '+(hi*N).toFixed(4)+' relative</small><div style="display:grid;grid-template-columns:repeat(12,1fr);gap:1px;margin:6px 0 12px">'+cells+'</div>'
+ }
+ return {mix(m){for(let i=0;i<N;i++)nh[i]+=m/N;eco75.nh+=m},reset,save,transport,release,react,film,forage,chart,tile,need,rate,shade,age:p=>p?hours[index(p[0],p[2])]:eco75.plantTime}
+})();
 function save75(){
  if(!eco75)return null;
  let text='';
  for(let v of grid75){let q=Math.round(clamp(v,0,1)*65535);text+=String.fromCharCode(q>>8,q&255)}
- return {state:eco75,map:btoa(text),pool:pool75.map(a=>[a.x,a.y,a.z,a.kind,a.r,a.age,a.n,a.theta,a.rest?1:0])}
+ return {local83:local83.save(),state:eco75,map:btoa(text),pool:pool75.map(a=>[a.x,a.y,a.z,a.kind,a.r,a.age,a.n,a.theta,a.rest?1:0])}
 }
 function valid75(a){
  try{
@@ -3635,7 +3731,7 @@ function init75(data){
  eco75=data.state;
  pool75=data.pool.map(([x,y,z,kind,r,age,n,theta,rest])=>({x,y,z,kind,r,age,n,theta,rest:!!rest}))
  }
- refresh75();updateLeaf75()
+ local83.reset(eco75,eco75===data?.state?data.local83:null);refresh75();updateLeaf75()
 }
 function refresh75(){
  let sums=[0,0,0,0,0],peak=0;
@@ -3664,7 +3760,7 @@ function litter75(p,kind,n,r,rest=false){
 function updateLeaf75(){
  if(!eco75||!on75)return;
  for(let [j,t] of eco75.regen){
- let b=blades[j];if(b)b.grown=min(b.grown,.025+.975*ease43((eco75.plantTime-t)/604800))
+ let b=blades[j];if(b)b.grown=min(b.grown,.025+.975*ease43(clamp((local83.age(plants[b.owner])-t)/604800,0,1)))
  }
 }
 function shed75(){
@@ -3679,7 +3775,7 @@ function shed75(){
  }
  if(j<0)return;
  let b=blades[j],p=[0,0,0];onBlade(b,.72,p);
- let n=.005;e.plants-=n;e.falls++;e.regen.push([j,e.plantTime]);updateLeaf75();
+ let n=.005;e.plants-=n;e.falls++;e.regen.push([j,local83.age(plants[blades[j].owner])]);updateLeaf75();
  litter75(p,2,n,clamp(b.len*.3,.105,.31));
  if(e.falls===1||e.falls%10===0)note74('A leaf broke free near the '+zone74(region74(p))+'. Fallen leaves · '+e.falls,true)
 }
@@ -3715,44 +3811,34 @@ function find75(f,consider){
 function age75(seconds){
  const e=eco75,days=seconds/86400;
  // Dissolved excretion, delayed solid waste, decomposition and biofilter.
- let processed=e.gut*(-Math.expm1(-days*5));e.gut-=processed;e.nh+=processed*.74;e.solid+=processed*.26;
- let mineral=e.mud*(-Math.expm1(-days*.42));e.mud-=mineral;e.nh+=mineral;
+ let processed=e.gut*(-Math.expm1(-days*5));e.gut-=processed;if(school.length)for(let f of school)local83.release(f.p[0],f.p[2],processed*.74/school.length);e.solid+=processed*.26;
+ let mineral=e.mud*(-Math.expm1(-days*.42));e.mud-=mineral;local83.mix(mineral);
  for(let i=pool75.length-1;i>=0;i--){
  let a=pool75[i];a.age+=seconds;
  let lost=a.n*(-Math.expm1(-days*[1.15,1.42,.22,2.15][a.kind]));
- a.n-=lost;e.nh+=lost*.7;mud75(a,lost*.3);
+ a.n-=lost;local83.release(a.x,a.z,lost*.7);mud75(a,lost*.3);
  if(a.age>[108000,82000,650000,52000][a.kind]||a.n<1e-9){mud75(a,a.n);pool75.splice(i,1)}
  }
  e.bioA=clamp(e.bioA+days*(.46*e.nh/(.025+e.nh)-.13*e.bioA),.18,1.35);
  e.bioB=clamp(e.bioB+days*(.4*e.no2/(.022+e.no2)-.11*e.bioB),.16,1.35);
- let a=min(e.nh,days*2.2*e.bioA*e.nh/(.046+e.nh)),b=min(e.no2,days*2.05*e.bioB*e.no2/(.035+e.no2));
- e.nh-=a;e.no2+=a-b;e.no3+=b;
  let light=e.elapsed?clamp(e.sun/e.elapsed,.03,1.1):.8;
- let growthRate=clamp(light*(.09+.91*e.no3/(.19+e.no3)),.008,1);
- e.plantTime+=seconds*growthRate;
- let uptake=min(e.no3,days*.34*min(1,plants.length/38)*light*e.no3/(.22+e.no3)*max(0,1-e.plants/6));
- e.no3-=uptake;e.plants+=uptake;
+ local83.react(e,days,light);
  let shed=e.plants*days*.017;e.plants-=shed;e.mud+=shed;
- let loss=min(e.no3,e.no3*days*.035);e.no3-=loss;e.filter+=loss;
- // A two-buffer diffusion step keeps colony growth independent of scan direction.
- let nutrients=light*e.no3/(.17+e.no3),want=0,senesce=0;
+ let senesce=0,death=days*(.075+.13*(1-min(light,1)));
  for(let i=5*N75;i<6*N75;i++){
- let v=grid75[i]*days*.37;grid75[i]-=v;e.nh+=v/260
+ let v=grid75[i]*days*.37;grid75[i]-=v;local83.release(i%96/8-6,((i%N75/96|0)/24-1)*ZD,v/260)
  }
  for(let i=0;i<5*N75;i++){
  let v=grid75[i],x=i%96,y=Math.floor(i/96)%48;
  let avg=.25*(grid75[x?i-1:i]+grid75[x<95?i+1:i]+grid75[y?i-96:i]+grid75[y<47?i+96:i]);
  let substrate=i>=4*N75?grid75[i+N75]:0;
  let cap=clamp((.14+.63*light75[i]+.21*substrate)*(i<N75?.75:1),.12,.96);
+ let cell=local83.tile[i],nutrients=local83.rate[cell]*(i<4*N75?1:local83.shade[cell]);
  let growth=days*(.00048+.76*v+.118*avg)*nutrients*(.25+light75[i]+substrate)*(i<N75?1.5:1)*max(0,1-v/cap);
- let dead=v*days*(.075+.13*(1-min(light,1)));
- next75[i]=growth;want+=growth;senesce+=dead;
- grid75[i]=max(0,v-dead)
+ next75[i]=growth;local83.need[cell]+=growth;senesce+=v*death
  }
- let scale=want?min(1,e.no3/(want*.00024)):0;
- for(let i=0;i<next75.length;i++)grid75[i]+=next75[i]*scale;
- e.no3=max(0,e.no3-want*scale*.00024);e.mud+=senesce*.00024;
- e.regen=e.regen.filter(row=>e.plantTime-row[1]<604800);
+ local83.film(e,death);e.mud+=senesce*.00024;
+ e.regen=e.regen.filter(row=>local83.age(plants[blades[row[0]]?.owner])-row[1]<604800);
  refresh75()
 }
 // Resting blades sample the difference between the tank current and the
@@ -3784,7 +3870,7 @@ function driftLeaf75(a,dt){
 
 function tick75(dt,active){
  const e=eco75;if(!e||!on75)return;
- e.time+=active;e.sun+=active*clamp(lampRGB[1]*1.1-.43*dusk,.035,1);e.elapsed+=active;
+ local83.transport(active);e.time+=active;e.sun+=active*clamp(lampRGB[1]*1.1-.43*dusk,.035,1);e.elapsed+=active;
  if(e.elapsed>=300){age75(e.elapsed);e.elapsed=e.sun=0}
  if(e.time>=e.nextLeaf)shed75();
  if(e.time>=e.nextSnail){
@@ -3805,10 +3891,11 @@ function tick75(dt,active){
  due75=e.time+1;
  for(let s of critters){
  let k=s.blade?4:0,n=graze75(s.p,k,.029);
- e.shell+=n*.37;e.nh+=n*.63;e.snails+=n;
+ e.shell+=n*.37;local83.release(s.p[0],s.p[2],n*.63);local83.forage(s,n,e.time);e.snails+=n;
  if(!s.blade&&clock>(s.search75||0)){
  s.search75=clock+12;
- let best=.012;
+ let best=.012,m=s.patch83;
+ if(m&&e.time-m[4]>65&&hypot(m[0]-s.p[0],m[1]-s.p[1])>.14)s.direction=atan2(m[1]-s.p[1],m[0]-s.p[0]);
  for(let i=0;i<9;i++){
  let dir=s.angle+(i-4)*.49,x=s.p[0]+.21*cos(dir),y=s.p[1]+.21*sin(dir);
  if(abs(x)>5.46||y<.5||y>4.53)continue;
@@ -3836,8 +3923,8 @@ function info75(){
  let e=eco75;
  if(!e||!$('#read75'))return;
  let pct=v=>Math.round(v*1000)/10+'%';
- $('#read75').innerHTML='<div class="age74"><b>'+stamp74(e.time)+'</b> active time<br><small>Fish stay safe at every nutrient level.</small></div><dl>'+[
- ['Ammonia',e.nh.toFixed(4)],['Nitrite',e.no2.toFixed(4)],['Nitrate',e.no3.toFixed(4)],
+ $('#read75').innerHTML='<div class="age74"><b>'+stamp74(e.time)+'</b> active time<br><small>Fish stay safe at every nutrient level.</small></div>'+local83.chart()+'<dl>'+[
+ ['Water grid',water83.stats.cells+' cells · '+water83.stats.hz+' Hz'],['Peak wake flow',water83.stats.peak.toFixed(3)+' units/s'],['Ammonia',e.nh.toFixed(4)],['Nitrite',e.no2.toFixed(4)],['Nitrate',e.no3.toFixed(4)],
  ['Front glass film',pct(e.cover[0])],['Back glass film',pct(e.cover[1])],['Side glass film',pct((e.cover[2]+e.cover[3])/2)],['Underwater growth',pct(e.cover[4])],
  ['Fish algae bites',e.fish],['Snail grazing',e.snails.toFixed(5)],['Fish droppings',e.drops],['Snail droppings',e.small],['Shed leaves',e.falls],['Regrowing leaves',e.regen.length],['Current growth',Math.round(100*clamp(clamp(lampRGB[1]*1.1-.43*dusk,.035,1)*(.09+.91*e.no3/(.19+e.no3)),.008,1))+'% of maximum'],['Visible debris',pool75.length+' / 384']
  ].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>';
@@ -3851,7 +3938,7 @@ function pond75(){
  <label>Visible glass film <output id="out75">${opacity75}%</output></label>
  <input type="range" id="strength75" min="0" max="100" value="${opacity75}" style="padding:0;accent-color:#98edcd;cursor:pointer">
  <div class="row"><button id="wipe75">Wipe front</button><button id="vac75">Siphon floor</button></div>
- <p id="tip75"></p><details><summary>How it works</summary><p>Food, droppings and fallen leaves decay. The filter converts ammonia to nitrite, then nitrate. Plants and algae compete for nitrate. Fish learn grazing locations. Snails thin the film wherever they feed. The water level stays constant without automatic water changes.</p><p>The artwork uses a fixed grid, with extra debris blended into sediment. The visibility slider leaves the underlying algae intact. Use Journal → Save for a local backup.</p></details>
+ <p id="tip75"></p><details><summary>How it works</summary><p>Food, droppings and fallen leaves decay. The filter converts ammonia to nitrite, then nitrate. Currents carry nutrients between 96 patches. The map shows the tank from above with the front glass at the bottom. Colours adjust to the current range. Nearby roots share nitrate and tall plants shade the bottom. Fish learn grazing locations. Snails can revisit productive spots. The water level stays constant without automatic water changes.</p><p>The artwork uses a fixed grid, with extra debris blended into sediment. The visibility slider leaves the underlying algae intact. Use Journal → Save for a local backup.</p></details>
  <button id="back75">Living history</button></section>`);
  panel.scrollTop=0;info75();
  $('#tip75').textContent=log74&&rememberTank?'Ecology saves with this tank’s history.':'Session only · Enable history and memory to save.';
@@ -3904,6 +3991,7 @@ function grow74(first=false){
  let h=log74;if(!h&&(!eco75||!on75))return;
  let hours=(on75&&eco75?eco75.plantTime:h.t)/3600,count=0;
  for(let b of blades){
+ if(on75&&eco75)hours=local83.age(plants[b.owner])/3600;
  let wear=h?.wear[b.owner]||0;
  const delay=(b.age0*b.age0)*360,period=12+240*b.age0+min(36,wear*.01);
  if(b.sprout){
@@ -4137,7 +4225,7 @@ function recall44(){
  let restored67=0;
  for(let f of school){
  let m=entry.fish[f.i];if(!m||m.k!==f.k)continue;
- if(matches67(f,m.swim)){apply67(f,m.swim);restored67++}
+ if(matches67(f,m.swim)){apply67(f,m.swim);restore83(f,m.experience83);restored67++}
  for(let [i,v] of (Array.isArray(m.friends)?m.friends.filter(Array.isArray):[]))if(Number.isInteger(i)&&i!==f.i&&school[i]?.k===f.k&&Number.isFinite(v))f.friends[i]=clamp(v,0,10);
  if(entry.layout===layout47&&(entry.plants??plantMax48)===plantCount48)for(let [i,v] of (Array.isArray(m.leaves)?m.leaves.filter(Array.isArray):[]))if(Number.isInteger(i)&&Number.isFinite(v)&&i>=0&&i<f.familiar.length)f.familiar[i]=clamp(v,0,1);
  f.mind.bond=Number.isInteger(m.bond)&&f.friends[m.bond]>0?m.bond:-1;
@@ -4156,7 +4244,7 @@ function archive44(){
  try{
  const pairs=a=>{let out=[];a.forEach((v,i)=>{if(v>.015)out.push([i,+v.toFixed(3)])});return out};
  let book=JSON.parse(localStorage.getItem(((feng50?'aq50gold':'aq47history')+D46))||'[]');
- let item={layout:layout47,plants:plants.length,stones:rocks.length,key:archiveKey,x:feedX,interval:mealMinutes,fish:school.map(f=>({k:f.k,swim:strokes67(f),area:f.territory,bed:f.refuge,feed:f.learned,hab:f.hab,rank:f.rank44,bond:f.mind.bond,friends:pairs(f.friends),leaves:pairs(f.familiar)}))};
+ let item={layout:layout47,plants:plants.length,stones:rocks.length,key:archiveKey,x:feedX,interval:mealMinutes,fish:school.map(f=>({k:f.k,swim:strokes67(f),experience83:learned83(f),area:f.territory,bed:f.refuge,feed:f.learned,hab:f.hab,rank:f.rank44,bond:f.mind.bond,friends:pairs(f.friends),leaves:pairs(f.familiar)}))};
  localStorage.setItem(((feng50?'aq50gold':'aq47history')+D46),JSON.stringify([item,...book.filter(o=>o.key!==archiveKey).slice(0,11)]));
  savedNote='Saved on this device'
  }catch{savedNote='History unavailable in this browser'}
@@ -5104,7 +5192,7 @@ function choose(f){
  let best=-1e5,j=0;
  for(let i=0;i<8;i++){
   let x=(i-3.5)*1.32,d=abs(p[0]-x),age=min(1,(clock-f.memory[i])/48);
-  let score=1.25*r()+1.55*age-.16*d;
+  let score=1.25*r()+1.55*age-.16*d+f.style83.zones[i]*(.5+f.flowWork+1-f.mind.stamina);
   if(i===0||i===7)score+=1.03;
   if(i===1||i===6)score+=.4;
   if(s===0)score+=.28*d;
@@ -5151,6 +5239,10 @@ function choose(f){
  if(s===2)z=ZD-.87;
  else if(s!==1||f.k===5)z=r()<.24?-Math.sign(p[2])*(ZD-1.15):(.5-r())*(2*ZD-2);
  z=clamp(z,-ZD+.95,ZD-.8)
+ }
+ const {spot,quality}=f.style83;
+ if(spot&&quality>.59&&(f.flowWork>.42||f.mind.stamina<.52)&&r()<.38&&hypot(spot[0]-p[0],spot[2]-p[2])>1&&distanceTo(rigid,...spot)>.5*f.size&&distanceTo(field,...spot)>.16){
+  f.target=spot.slice();f.action='Returning to a quiet current';f.rest=0;f.next=clock+7;return
  }
  f.target=[x,y,z];f.next=clock+7+hypot(p[0]-x,D46>1?p[2]-z:0)/(.24+.39*energy);
  f.action=['Crossing open water','Inspecting the plants','Patrolling the glass','Taking a leisurely swim','Leading a scouting trip','Skimming the surface','Searching the gravel'][s];
@@ -6018,9 +6110,104 @@ function buildStream(){
  }
  stream43[i]=u;stream43[i+1]=v;stream43[i+2]=w*sin(PI*z/20)
  }
- project82();
+ project82();water83.reset();
 }
-function streamAt(x,y,z){
+// Advect the residual velocity on top of the filtered pump circulation.
+// Cell-centred backtraces and viscosity, staggered fluxes for wall boundaries.
+const water83=(()=>{
+ const nx=20,ny=9,plane=nx*ny;
+ let nz,n,sz,step,inv,wet,damp,xyz,base,u,tmp,face,div,p,wait,peak,ticks,hz,residual;
+ const q=new Float64Array(3);
+ function reset(){
+  nz=Math.round(8*D46);sz=nz/(2*ZD);n=plane*nz;step=[1,nx,plane];inv=[nx/12,ny/5,sz];
+  const vector=()=>new Float32Array(n*3);
+  xyz=vector();base=vector();u=vector();tmp=vector();face=vector();
+  wet=new Uint8Array(n);damp=new Float32Array(n);div=new Float32Array(n);p=new Float32Array(n);
+  wait=peak=ticks=residual=0;hz=10;
+  for(let i=0;i<n;i++){
+   const k=i*3,x=xyz[k]=(i%nx+.5)/inv[0]-6,y=xyz[k+1]=((i%plane/nx|0)+.5)/inv[1],z=xyz[k+2]=((i/plane|0)+.5)/sz-ZD;
+   if(y<base45(x,z)||distanceTo(rigid,x,y,z)<.03)continue;
+   wet[i]=1;damp[i]=.18+.85*clamp(1-distanceTo(field,x,y,z)*3,0,1);
+   ambient83(x,y,z);base[k]=flowX;base[k+1]=flowY;base[k+2]=flowZ
+  }
+ }
+ function sample(x,y,z){
+  let X=clamp((x+6)*inv[0]-.5,0,nx-1.00001),Y=clamp(y*inv[1]-.5,0,ny-1.00001),Z=clamp((z+ZD)*sz-.5,0,nz-1.00001);
+  let i=3*((X|0)+nx*(Y|0)+plane*(Z|0));X%=1;Y%=1;Z%=1;
+  q.fill(0);
+  for(let b=0;b<2;b++)for(let c=0;c<2;c++){
+   let j=i+3*(b*nx+c*plane),w=(b?Y:1-Y)*(c?Z:1-Z);
+   for(let a=0;a<3;a++)q[a]+=w*(u[j+a]*(1-X)+u[j+a+3]*X)
+  }
+ }
+ function add(x,y,z){
+  if(!ticks)return;
+  sample(x,y,z);
+  flowX+=q[0]*clamp((6-abs(x))*3,0,1);flowY+=q[1]*clamp(min(y,5-y)*3,0,1);flowZ+=q[2]*clamp((ZD-abs(z))*3,0,1)
+ }
+ function open(i,a){
+  return wet[i+step[a]]&&(a===2||(a===0?i%nx<nx-1:i%plane<plane-nx))
+ }
+ function solve(h){
+  ticks++;face.fill(0);div.fill(0);p.fill(0);
+  for(let i=0;i<n;i++)if(wet[i]){
+   const k=3*i,x=xyz[k],y=xyz[k+1],z=xyz[k+2];
+   sample(x-h*(base[k]+u[k]),y-h*(base[k+1]+u[k+1]),z-h*(base[k+2]+u[k+2]));
+   flowX=flowY=flowZ=0;wake81.sample(x,y,z);
+   const drag=Math.exp(-damp[i]*h);
+   for(let a=0;a<3;a++){
+    let lap=0;
+    for(let b=0;b<3;b++){
+     let d=step[b],s=3*d;
+     lap+=((open(i,b)?u[k+a+s]:0)+(i>=d&&open(i-d,b)?u[k+a-s]:0)-2*u[k+a])*inv[b]**2
+    }
+    tmp[k+a]=drag*(q[a]+h*(.011*lap+1.12*(a===0?flowX:a===1?flowY:flowZ)))
+   }
+  }
+  for(let i=0;i<n;i++)if(wet[i])for(let a=0;a<3;a++)if(open(i,a)){
+   const j=i+step[a],k=3*i+a;
+   let v=face[k]=.5*(tmp[k]+tmp[3*j+a]);
+   div[i]+=v*inv[a];div[j]-=v*inv[a]
+  }
+  for(let r=0;r<8;r++)for(let i=0;i<n;i++)if(wet[i]){
+   let sum=-div[i],weight=0;
+   for(let a=0;a<3;a++){
+    const d=step[a],w=inv[a]**2;
+    if(open(i,a)){sum+=w*p[i+d];weight+=w}
+    if(i>=d&&open(i-d,a)){sum+=w*p[i-d];weight+=w}
+   }
+   if(weight)p[i]+=1.42*(sum/weight-p[i])
+  }
+  peak=residual=0;
+  for(let i=0;i<n;i++)if(wet[i]){
+   let err=0,speed=0;
+   for(let a=0;a<3;a++){
+    let j=i-step[a],k=i*3+a;
+    let hi=open(i,a)?face[k]-=inv[a]*(p[i+step[a]]-p[i]):0,lo=j>=0&&open(j,a)?face[j*3+a]:0;
+    err+=(hi-lo)*inv[a];
+    // Retain sub-cell shear lost when interpolating faces back to centres.
+    let v=u[k]=clamp(.78*(hi+lo)*.5+.22*tmp[k],-.25,.25);speed+=v*v
+   }
+   residual=max(residual,abs(err));peak=max(peak,sqrt(speed))
+  }
+ }
+ function tick(dt){
+  hz=adaptive&&fps>0&&fps<26?5:10;wait+=dt;
+  if(wait+1e-9>=1/hz){solve(1/hz);wait-=1/hz}
+ }
+ return {reset,add,tick,get stats(){return {ticks,hz,peak,residual,cells:n}}}
+})();
+let lag83=0,active83=0;
+function advance83(elapsed){
+ const h=1/60;
+ lag83=min(5*h,lag83+elapsed);active83+=elapsed;
+ const steps=Math.floor(lag83/h+1e-8);
+ if(!steps)return;
+ const active=active83/steps;active83=0;lag83=max(0,lag83-steps*h);
+ for(let i=0;i<steps;i++)step(h,active)
+}
+function streamAt(x,y,z){ambient83(x,y,z);water83.add(x,y,z)}
+function ambient83(x,y,z){
  let X=clamp(24+4*x,0,47.999),Y=clamp(4*y,0,19.999),Z=clamp(10+z/(.24*D46),0,19.999);
  let i=3*((X|0)+49*(Y|0)+1029*(Z|0));X%=1;Y%=1;Z%=1;
  flowX=flowY=flowZ=0;
@@ -6137,7 +6324,7 @@ const wake81=(()=>{
  return {reset,advance,sample,sense,get count(){return used}}
 })();
 function updateJets(dt){
- wake81.advance(dt);
+ wake81.advance(dt);water83.tick(dt);
  for(const f of school)wake81.sense(f,dt)
 }
 function currentAt(x,y,z,includeFish=true,exclude=-1){
@@ -6261,7 +6448,8 @@ function readout80(f){
  const text=z.seconds80<3?'Sampling free swimming…':
   'Depth error '+z.miss80.toFixed(2)+'   ·   Wobble '+z.wobble80.toFixed(2);
  const recent=f.cue80&&clock-f.cue80.when<90?'\n'+Math.floor(clock-f.cue80.when)+' s ago · '+f.cue80.text:'';
- return text+recent
+ const a=f.style83;
+ return text+'\nThrust trim '+(100*a.trim).toFixed(1)+'% · '+Math.floor(a.seconds)+' s of practice'+(a.spot?' · Quiet spot learned':'')+recent
 }
 function cue80(f,text){f.cue80={when:clock,text}}
 function resetWatch80(z){z.weight80=z.seconds80=z.miss80=z.wobble80=0}
@@ -6592,7 +6780,51 @@ function lite79(a,f,depth){
  a.restore()
 }
 
+// Each swimmer calibrates continuous thrust trim against observed speed
+// error in clear water. Independent of the discrete motor policy.
+function style83(){
+ return {w:[0,0,0,0],trim:0,seconds:0,zones:Array(8).fill(0),spot:null,quality:0}
+}
+function train83(f,dt){
+ const a=f.style83,m=f.motor70,load=f.flowWork;
+ const z=clamp(Math.floor(f.p[0]/1.32+4),0,7);
+ const calm=1-clamp(load+.38*abs(f.omega)+.4*f.fin49,0,1);
+ if(m.active&&f.speed>.08){
+  a.zones[z]+=(calm-.72-a.zones[z])*(1-Math.exp(-dt/7));
+  a.quality*=Math.exp(-dt/180);
+  if(calm>a.quality+.025&&calm>.78&&f.p[1]>.7&&f.p[1]<4.2&&distanceTo(rigid,...f.p)>.5*f.size&&distanceTo(field,...f.p)>.16){
+   a.spot=[...f.p];a.quality=calm
+  }
+ }
+ const fast=clamp(m.goal||0,0,1),turn=clamp(abs(f.omega)*.66,0,1);
+ const w=a.w,target=clamp(w[0]+load*w[1]+fast*w[2]+turn*w[3],-.13,.13);
+ a.trim+=(target-a.trim)*(1-Math.exp(-3*dt));
+ if(!m.active||m.goal<.12||f.cruise68.free||f.fin49>.38||abs(m.angle-f.h)>1.1)return;
+ const dx=f.p[0]-f.prevX,dz=f.p[2]-f.prevZ;
+ const travel=(dx*cos(m.angle)+dz*sin(m.angle))/dt;
+ const err=clamp((m.goal-.82*f.speed-.18*travel)/m.goal,-.45,.45);
+ const d=dt*.026*(err-.65*a.trim)/(1+load*load+fast*fast+turn*turn);
+ w[0]=clamp(w[0]+d,-.09,.09);w[1]=clamp(w[1]+d*load,-.12,.12);
+ w[2]=clamp(w[2]+d*fast,-.09,.09);w[3]=clamp(w[3]+d*turn,-.09,.09);
+ a.seconds=min(1e8,a.seconds+dt)
+}
+function learned83(f){
+ const {w,seconds,zones,spot,quality}=f.style83;
+ return {w:[...w],seconds,zones:[...zones],spot,quality,trust:[...f.social81.trust]}
+}
+function valid83(a){
+ const vector=(v,n,k)=>Array.isArray(v)&&v.length===n&&v.every(x=>Number.isFinite(x)&&abs(x)<=k);
+ return a&&vector(a.w,4,.12)&&vector(a.trust,34,1)&&vector(a.zones,8,1)&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<=1e8&&Number.isFinite(a.quality)&&a.quality>=0&&a.quality<=1&&
+ (!a.spot||vector(a.spot,3,8)&&abs(a.spot[0])<6&&a.spot[1]>.6&&a.spot[1]<4.3&&abs(a.spot[2])<ZD)
+}
+function restore83(f,a){
+ f.style83=style83();f.social81.trust.fill(0);
+ if(!valid83(a))return;
+ Object.assign(f.style83,{w:a.w.slice(),seconds:a.seconds,zones:a.zones.slice(),spot:a.spot?.slice()||null,quality:a.quality});
+ f.social81.trust.set(a.trust)
+}
 function initLife(f){
+ f.style83=style83();
  f.pelvic79=!f.gold&&f.k===1?pelvic79():null;
  f.skill78=f.gold?null:skill78(f);
  f.caudal72=controller72(f);
@@ -7240,7 +7472,7 @@ function step(dt,active75=dt){
  if(feng50)for(const f of school)trail57(f,dt);
  resolve(false,dt);
  if(dt>0)for(let f of school){
- finishArc(f,dt);limitVisitTravel(f,dt);outcome70(f,dt);score71(f,dt);
+ finishArc(f,dt);limitVisitTravel(f,dt);train83(f,dt);outcome70(f,dt);score71(f,dt);
  let travel=hypot(f.p[0]-f.prevX,f.p[2]-f.prevZ)/dt;
  f.travelRate=mixTravel(f.travelRate??travel,travel,dt);checkProgress(f,dt)
  }
@@ -8642,9 +8874,9 @@ function draw(now){
  if(work77){prior=now;try{work77.frame(now)}catch(err){console.error(err);work77.fail()}requestAnimationFrame(draw);return}
  if(document.hidden||now<=prior){requestAnimationFrame(draw);return}
  if(tvEco&&now-prior<31){requestAnimationFrame(draw);return}
- if(prior>0)tickFeeder(now-prior);
+ if(prior>0)tickFeeder(clamp(now-prior,0,2000));
  monitor44(now,prior?now-prior:0);paceFrame(now,now-prior);let real75=prior?clamp((now-prior)*.001,0,2):0,dt=clamp((now-prior)*.001,0,.06);prior=now;
- if(!paused)step(dt,real75);waterLight();
+ if(!paused)advance83(real75);else lag83=active83=0;waterLight();
  if(capture73)prepare73();camera(dt);if(soundscape)placeSound(soundscape,audio.currentTime);if(ctx)liteFrame();else{rayFrame();beginLens44(dt);gl.uniform3f(u('garden74'),log74?1-Math.exp(-log74.t/864000):0,log74&&season74?sin(log74.t*T/10368000):0,0);gl.uniform3f(u('paint73'),art73.m,art73.v[1]/100,art73.v[0]/100);uploadTrail44();gl.clearColor(.012,.034,.042,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  gl.uniform3f(u('ecoView75'),on75?1:0,opacity75*.01,0);num('glassDetail',fineGlass?1:0);vec('plume',plume);num('reflectPower',reflectPower);num('hoodPower',hoodPower);num('t',clock);num('side',mirror?7.6:-7.6);
  vec('light',lampRGB);

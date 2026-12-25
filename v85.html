@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarillion 84 • Living Canvas</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquarillion 85 • Living Canvas</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#031119;color:#efffff;font:14px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,nav,aside,#toast{position:fixed;transition:opacity .55s;display:flex;align-items:center;gap:8px}
 header{inset:0 0 auto;padding:22px 3% 60px;background:linear-gradient(#02141bc9,transparent);pointer-events:none}header>*{pointer-events:auto}strong{font:clamp(21px,3vw,32px) Georgia;letter-spacing:-1px;margin-right:auto}small,label{color:#a5cec9;font-size:12px}button,input,select{font:inherit;color:inherit;border:1px solid #bcffff30;background:#06252fcc;border-radius:22px;padding:10px 15px;cursor:pointer;min-height:40px}button:hover,button.on{background:#28545c}button:focus-visible{outline:2px solid #abffdc}.mint{background:#a2f4d8;color:#062a2c;font-weight:650}.mint:hover{background:white}nav,aside,#toast{background:#041e26eb;border:1px solid #91ccb944;backdrop-filter:blur(16px);box-shadow:0 10px 36px #0004}nav{bottom:22px;left:50%;transform:translateX(-50%);padding:6px;border-radius:32px;white-space:nowrap;gap:2px}nav button{background:none;border:none}nav button:last-child{color:#acffdf}aside{right:16px;bottom:90px;width:min(346px,94vw);max-height:calc(100% - 112px);overflow:auto;border-radius:22px;display:block;padding:20px}aside[hidden]{display:none}h2{font:24px Georgia;margin:5px 0 14px}p{line-height:1.55;color:#cae1e1;margin:10px 0}label{display:block;margin:14px 0 5px}select,input{width:100%;border-radius:10px;background:#123941}input{cursor:text}#toast{left:50%;transform:translateX(-50%);bottom:94px;padding:9px 18px;border-radius:24px;text-align:center;pointer-events:none;white-space:nowrap;font-size:13px}.away header,.away nav,.away #toast{opacity:0;pointer-events:none}.away header>*{pointer-events:none}.away canvas{cursor:none}#code{font:14px monospace;letter-spacing:1px}.row{display:flex;gap:6px;margin:9px 0}.row>*{flex:1;min-width:0}.close{float:right;padding:4px;width:40px}svg{vertical-align:middle}hr{border:0;border-top:1px solid #fff2;margin:16px 0}
@@ -99,7 +99,43 @@ body.broadcast44,body.broadcast44 canvas{cursor:none!important}
 #shelf77 #status77{color:#b5ffdf;overflow-wrap:anywhere}
 #shelf77 input{padding:10px;font-size:14px}
 @media(max-width:520px){header strong{font-size:16px;min-width:0}#depthMark{display:none}#code:before{max-width:24vw;font-size:11px}#fresh{white-space:nowrap}}
+#welcome85{color:#fffaf0;border:0;padding:0;position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:linear-gradient(90deg,#01141df7 0%,#01141ddd 18%,#01141db3 36%,#01141d09 78%);overflow:auto}
+#welcome85::backdrop{background:#00152012}
+#welcome85[open]{display:flex;align-items:safe center}
+.card85{margin:24px 7vw;max-width:420px;filter:drop-shadow(0 1px 8px #001b24a8)}
+.index85{color:#a4eed6;font-size:11px;letter-spacing:.26em;font-weight:650;margin-top:20px}
+#title85{font:normal clamp(44px,6vw,86px)/1 Georgia,serif;letter-spacing:-.05em;margin:12px 0 20px}
+#greet85{max-width:345px;line-height:1.65;font-size:16px;color:#deefee;text-wrap:pretty}
+.actions85{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.actions85 button{padding:12px 21px;border-radius:30px}
+.hint85{margin-top:23px;color:#bcdbd8;font-size:12px}
+body:has(#welcome85[open]) :is(header,nav,#trail,#toast,#pip76,#tag76,#rate){visibility:hidden}
+#profile85{padding:13px;border-radius:15px;background:linear-gradient(145deg,#173e41,#0d2b35);margin:12px 0;line-height:1.52;font-size:13px}
+#profile85 b{color:#ffdb9f;font:21px Georgia}
+#net85{background:#021c26;border-radius:12px;margin:10px 0;padding:10px}
+#net85 svg{display:block;width:100%;height:auto}
+#net85 small{font-size:11px}
+#health85{font:12px/1.65 ui-monospace,monospace;white-space:pre-wrap;color:#b6ebdd;overflow-wrap:anywhere}
+#tools85 details{margin:10px 0;padding:12px;border-radius:14px;background:#16424b66}
+#tools85 summary{cursor:pointer;color:#bcf3de}#tools85 input[type=checkbox]{width:auto;min-height:0;accent-color:#a2f4d8}
+@media(max-width:650px){#welcome85{background:linear-gradient(0deg,#001822fa,#001822b5 60%,#00182236)}#welcome85[open]{align-items:safe flex-end}.card85{margin:22px 6vw}.actions85 button{padding:11px 15px}}
+@media(max-height:475px){.card85 svg{display:none}.index85{margin:0}#title85{font-size:42px;margin:8px 0}#greet85{font-size:14px;margin:8px 0}.actions85,.hint85{margin-top:10px}}
 </style>
+<dialog id="welcome85" aria-labelledby="title85">
+ <div class="card85">
+ <svg width="118" height="58" viewBox="0 0 154 76" fill="none" stroke="#ffd699" stroke-width="1.45" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 44Q22 12 59 23C85 29 84 43 103 24Q128 2 150 9Q128 19 119 40Q130 59 146 63Q124 70 95 50C79 39 72 63 42 60Q19 57 4 44Z" fill="#f9b46012"/>
+  <path d="M33 22Q50 1 76 10L71 16L87 30M29 27Q43 40 26 55M47 43Q53 61 71 66Q61 59 61 46M6 45L14 46M90 37Q113 32 136 16M92 41Q116 56 134 60M45 28Q56 32 47 36M55 30Q66 34 56 39M66 33Q76 38 66 42M54 38Q63 42 55 46M42 35Q52 39 44 43M39 19L51 12M49 20L61 12M59 21L69 14"/>
+  <circle cx="21" cy="37" r="3.7" fill="#ffda98"/><g stroke="#a7e8d8"><circle cx="6" cy="27" r="1.8"/><circle cx="12" cy="16" r="3.2"/><circle cx="24" cy="6" r="1.6"/></g>
+ </svg>
+ <div class="index85">LIVING CANVAS &nbsp; / &nbsp; 85</div>
+ <h1 id="title85">Aquarillion</h1>
+ <p id="greet85"></p>
+ <div class="actions85"><button id="enter85" class="mint">Enter the tank &nbsp; →</button><button id="study85">Meet a fish</button></div>
+ <p class="hint85">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; F for full screen</p>
+ <small id="lite85"></small>
+ </div>
+</dialog>
 <canvas id="sea"></canvas><div id="pip76" hidden><span id="caption76"></span><div id="bar76"></div></div><div id="tag76" hidden></div><div id="rate" hidden></div>
 <header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#a2f4d8" stroke-width="2"><circle cx="18" cy="18" r="16"/><path d="M3 16Q11 8 18 16T33 16M4 22Q11 14 18 22T32 22"/></svg><strong>Aquarillion <span id="depthMark" style="color:#a2f4d8;font:500 .68em system-ui"></span></strong><button id="code" title="Save or load aquarium"></button><button class="mint" id="fresh">New tank</button></header>
 <nav><button id="view">Room</button><button id="drift">Drift</button><button id="feed">Feed</button><button id="meet">Fish</button><button id="pov76" title="Cinematic fish view · 10 seconds on, 30 seconds off (P)">POV</button><button id="pond75" title="Living ecosystem (E)">Ecosystem</button><button id="journal74" title="Living history (J)">Journal</button><button id="art73" title="Art studio (A)">Art</button><button id="gear">Settings</button><button id="full">Full screen</button></nav>
@@ -183,7 +219,7 @@ void main(){
  shift+=bed.z*(.23*max(0.,1.-abs(q-.97)*1.5)-fall*fall);
  slope+=24.*d*bed.z*fall;
  }
- a.y+=max(-.06,shift);if(m==0.)b=normalize(b-vec3(slope.x,0.,slope.y));
+ a.y+=max(-.06,shift);if(m==0.&&info.z<-.5)a.y=max(.016,a.y);if(m==0.)b=normalize(b-vec3(slope.x,0.,slope.y));
  }
  int node=m==3.?int(round(info.z*.25))-1:-1;
  if(m==3.&&node>=0){
@@ -494,7 +530,7 @@ float rippleAt(vec3 p){
 }
 // Single shallow wash, continuous around both corners. Only its total
 // intensity follows the smoothed surface activity. No wave coordinates.
-uniform float hoodPower;
+uniform float hoodPower,river85,floorLight85;
 float skim(vec3 p){
  float depth=4.92-p.y;
  float run=p.x+6.+(ZD-p.z)*.88;
@@ -952,6 +988,7 @@ void main(){
  if(m==3.)c*=vec3(1.+.26*garden74.y,1.-.12*garden74.y,1.-.14*garden74.y);
  if(m==22.||m==23.)a=abs(dot(n,l));
  if(m==0.){vec2 st=P.xz;
+ if(Q.z<-.5)c*=1.+river85*Q.y*(.16+.18*noise(st*.37))*vec3(1.,1.04,1.08);
  c*=.52+.52*noise(st*.8)+.3*noise(st*.087);}
  if(m==1.){
  c*=.51+.64*g+.34*grain+.18*noise(uv*.016);
@@ -1062,6 +1099,11 @@ void main(){
  float flash=pow(max(0.,dot(plate,normalize(l+v))),31.);
  scales=mask*ridge;
  float grazing84=pow(1.-clamp(abs(dot(plate,v)),0.,1.),4.);
+ // Soften very small glints when the flank is distant.
+ float edge85=pow(1.-clamp(abs(dot(n,v)),0.,1.),3.);
+ float angle85=clamp(dot(plate,normalize(l+v)),0.,1.);
+ vec3 pearl85=mix(vec3(.47,.8,.88),vec3(1.,.79,.46),clamp(.25+.6*sparkle+.18*dot(plate,v),0.,1.));
+ c+=mask*pearl85*(.055+.055*edge85)*pow(angle85,14.)*(.33+.67*ridge)*(1.-softness);
  float sheen84=pow(max(0.,dot(plate,normalize(l+v))),58.)*(.25+.75*ridge);
  c+=mask*mix(vec3(.051,.082,.088),vec3(.112,.071,.036),sparkle)*(.73*grazing84+sheen84);
  c*=1.+mask*(.118*(sparkle-.5)-.108*seam+.071*ridge);
@@ -1180,6 +1222,11 @@ void main(){
  float spec=pow(max(0.,dot(n,normalize(l+v))),34.)*(1.-.51*softness);
  float rim=pow(max(0.,1.-abs(dot(n,v))),3.);
  float crest=rippleAt(P);
+ if(lampQuality>1.5&&m<4.){
+  vec2 q85=P.xz+(4.92-P.y)*keySlope;
+  vec2 d85=vec2(.025,.012)*clamp(4.92-P.y,0.,4.);
+  crest=mix(crest,.5*(pool(q85+d85,1.)+pool(q85-d85,1.)),.26*smoothstep(.2,2.,4.92-P.y));
+ }
  float catch84=max(0.,dot(n,l));
  crest*=.87+.27*catch84+.24*max(0.,crest)*catch84;
  if(m==10.){
@@ -1264,6 +1311,9 @@ void main(){
  }
  if(dye77>.5&&skin77.x>0.)c=tint77(c,n,v,fiber,.76+.22*a+.14*fiber+.09*ribs,.11*spec);
  float tissue84=smoothstep(.05,.86,thin)*(1.-.59*clamp(fiber,0.,1.));
+ float film85=pow(max(0.,1.-abs(dot(n,v))),2.);
+ c+=vec3(.045,.068,.074)*film85*tissue84*(.42+.58*ribs);
+ c*=1.+.044*clamp(fiber,0.,1.)*(1.-thin);
  float through84=pow(max(0.,dot(-v,l)),2.)+.28*(1.-abs(dot(n,l)));
  c+=tissue84*through84*(.13*c+vec3(.035,.024,.013))*(species==11.?.43:1.);
  }else if(m==12.){
@@ -1304,6 +1354,7 @@ void main(){
  c+=vec3(.92,.99,1.)*(1.32*highlight+.38*window);
  }
  }else{
+ if(m==0.||(m==1.&&Q.z<3.5&&P.y<.73))crest*=floorLight85;
  float caustic=crest*(m==0.?.53:.21)*(.38+.62*a);
  c*=(.46+.56*a+caustic+.033*crest)*(.68+.45*h);
  }
@@ -1351,7 +1402,12 @@ void main(){
   float lit84=1.-smoothstep(.23,1.14,abs(beam.y+.28)/ZD);
   float column84=pool(beam,1.65+.21*dist84);
   float fade84=exp(-.13*(dist84+max(0.,4.92-pt.y)));
-  glow+=lit84*fade84*(.16+max(0.,column84)*1.7)*smoothstep(.12,1.25,pt.y);
+  float scatter85=1.;
+  if(lampQuality>1.5){
+   vec4 sample85=textureLod(lampMap,lampUV(pt),0.);
+   scatter85=1.-.54*smoothstep(.04,.48,heightAt(sample85)-pt.y);
+  }
+  glow+=scatter85*lit84*fade84*(.16+max(0.,column84)*1.7)*smoothstep(.12,1.25,pt.y);
  }
  c+=vec3(.018,.066,.078)*phase84*glow*reach*.2;
  }
@@ -2778,7 +2834,7 @@ function stick(p,q,r,s,c,m=2,l=8){
 let mirror=false,room,innerWalls,reflectedPlants,substrate,tankTop,world,glass,school=[],rocks=[],plants=[],code,seed,foam=[],food=[],clock=0,mode=0,lit=0,quality=1,spin=false,paused=false,selected=-1,track=false,lap=0;
 const alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%32]).join('');
 const base45=(x,z)=>.15+.064*sin(x*1.52+z)+.038*cos(z*4+x*2)+.31*(ZD-z)/(2*ZD);
-const floor=(x,z)=>base45(x,z)+bedOffset45(x,z);
+const floor=(x,z)=>max(.016,base45(x,z)+bedOffset45(x,z));
 function leaf(p,angle,len,width,bend,c,type){
  // Keep seed consumption stable when pruning a plant.
  let ordinal=Math.round(angle/2.4);
@@ -2901,8 +2957,17 @@ function setup(key){lag83=active83=0;
  for(let i=0;i<28;i++)box([-12+i*.21,2,-4.48-ED],[.126,13,.26],mul(wood,.72),8);
  box([0,-1.66,0],[12.28,3.22,5.14+2*ED],edge);
  for(let i=-2;i<=2;i++){box([i*2.415,-1.56,2.59+ED],[2.39,2.83,.08],wood,8);box([i*2.415,-.39,2.65+ED],[.64,.035,.06],edge)}
- for(let y of [0,5.1]){box([0,y,0],[12.25,.17,5.05+2*ED],edge);box([0,y+.087,0],[12.19,.015,4.96+2*ED],rgb(feng50?'ba9655':'546268'))}
-
+ const trim85=rgb(feng50?'ba9655':'546268');
+ box([0,5.1,0],[12.25,.17,5.05+2*ED],edge);
+ box([0,5.187,0],[12.19,.015,4.96+2*ED],trim85);
+ // Lowest bed = .15-.064-.038-.060 = -.012. Base top is -.025.
+ box([0,-.055,0],[12.25,.06,5.05+2*ED],edge);
+ for(let side of [-1,1]){
+  box([0,0,side*(ZD+.065)],[12.25,.17,.12],edge);
+  box([side*6.065,0,0],[.12,.17,2*ZD+.01],edge);
+  box([0,.087,side*(ZD+.043)],[12.19,.015,.074],trim85);
+  box([side*6.051,.087,0],[.088,.015,2*ZD+.012],trim85)
+ }
  for(let x of [-6,6])for(let z of [-ZD,ZD])box([x,2.5,z],[.045,5,.045],rgb('436268'));
  box([0,4.99,0],[11.83,.018,4.76+2*ED],rgb('96f5ff'),6);
  stick([-7.6,-3.3,-2-ED],[-7.6,3,-2-ED],.044,.042,wood,8);
@@ -2965,13 +3030,13 @@ function setup(key){lag83=active83=0;
  let sand=rgb(pick(feng50?['e1cba2','cab996','d7c6a3']:['d1b18b','9a8c7b','bfb299','978573']));
  staticSand.fill(0);bedTime=-1;bedDirty=true;bedTint=sand;grid(120,48*D46,sand,0,(u,v)=>{let x=12*u-6,z=v*(2*ZD)-ZD,shade=1;
  for(let [a,b,d,r] of rocks)shade*=1-.68*max(0,1-hypot(a-x,d-z)/(r*1.76));
- let base=sand;
+ let ribbon=0;
  if(gardenOn){
-  const t=clamp(.5+(width60(z)-abs(x-river60(z))+.04*sin(x*24+z*17))/.33,0,1);
-  base=mix(mul(sand,.62),rgb('fff0c9'),t*t*(3-2*t))
+  const t=clamp(.5+(width60(z)-abs(x-river60(z))+.065*sin(x*24+z*17))/.48,0,1);
+  ribbon=t*t*(3-2*t)
  }
- return[[x,floor(x,z),z],up,mul(base,shade*(.75+.28*v))]});
- for(let i=0;i<2050;i++){let x=rand(-5.97,5.97),z=rand(-1.3-ED,2.37+ED),r=rand(.013,.074);if(gardenOn&&abs(x-river60(z))<width60(z))r*=.42;grainFootprint(staticSand,x,z,r);oval([x,floor(x,z),z],[r,r*.65,r*.86],mul(sand,rand(.25,1.24)),1,5)}
+ return[[x,floor(x,z),z],up,mul(sand,shade*(.75+.28*v)),ribbon,-1]});
+ for(let i=0;i<2050;i++){let x=rand(-5.97,5.97),z=rand(-1.3-ED,2.37+ED),r=rand(.013,.074);grainFootprint(staticSand,x,z,r);oval([x,floor(x,z),z],[r,r*.65,r*.86],mul(sand,rand(.25,1.24)),1,5)}
  for(let sign of [-1,1]){
  grid(48*D46,3,mul(sand,.59),0,(u,v)=>{let x=sign*5.999,z=u*(2*ZD)-ZD;return[[x,v*(floor(x,z)+.025),z],[sign,0,0]]});
  grid(120,3,mul(sand,.59),0,(u,v)=>{let z=sign*(2.399+ED),x=u*12-6;return[[x,v*(floor(x,z)+.025),z],[0,0,sign]]});
@@ -4256,9 +4321,11 @@ function recall44(){
  }
  feedX=clamp(Number(entry.x)||0,-3.78,3.78);
  savedNote='Restored habits'+(restored67?' · swimming restored for '+restored67+' fish':'')
- }catch{savedNote='History unavailable in this browser'}
+ }catch{if(!health85.quota)notice('Local memory unavailable · Export a backup');health85.quota=true;savedNote='History unavailable in this browser'}
 }
 function archive44(){
+ if(health85.stop)return;
+ if(school.length)scan85();
  save74();
  if(!rememberTank||!archiveKey||!school.length)return;
  try{
@@ -4266,8 +4333,8 @@ function archive44(){
  let book=JSON.parse(localStorage.getItem(((feng50?'aq50gold':'aq47history')+D46))||'[]');
  let item={layout:layout47,plants:plants.length,stones:rocks.length,key:archiveKey,x:feedX,interval:mealMinutes,fish:school.map(f=>({k:f.k,swim:strokes67(f),experience83:learned83(f),area:f.territory,bed:f.refuge,feed:f.learned,hab:f.hab,rank:f.rank44,bond:f.mind.bond,friends:pairs(f.friends),leaves:pairs(f.familiar)}))};
  localStorage.setItem(((feng50?'aq50gold':'aq47history')+D46),JSON.stringify([item,...book.filter(o=>o.key!==archiveKey).slice(0,11)]));
- savedNote='Saved on this device'
- }catch{savedNote='History unavailable in this browser'}
+ health85.quota=false;storage85();savedNote='Saved on this device'
+ }catch{if(!health85.quota)notice('Local memory unavailable · Export a backup');health85.quota=true;savedNote='History unavailable in this browser'}
 }
 function waterLife44(f,dt){
  const p=f.p;
@@ -6878,7 +6945,7 @@ function brain84(f){
 }
 function infer84(f,dt,diff,ok){
  const b=f.brain84,{x,h,y,w,gain}=b;
- b.active=ok;
+ b.active=ok;if(ok)b.used85=true;
  if(ok){
   x[0]=clamp(((f.motor70.goal||0)-f.speed)/.7,-1,1);x[1]=f.flowWork;
   x[2]=min(1,abs(diff));x[3]=min(1,abs(f.omega)*.5);x[4]=f.fin49;x[5]=min(1,f.finLoad);
@@ -7328,6 +7395,8 @@ function resizeAir(b,r){
 }
 
 function step(dt,active75=dt){
+ if(++health85.frames%60===1)scan85();
+ else for(const f of school)guard85(f);
  tick75(dt,active75);
  clock+=dt;
  lighting(dt);group45(dt);if(clock>=nextSave){archive44();nextSave=clock+45}
@@ -9074,7 +9143,102 @@ function open77(f){
  if(f.coat77)image77(f.coat77.png).then(i=>{C.drawImage(i,0,0);ready=true;upload=dirty=true}).catch(()=>msg('Cannot open saved paint · Cancel to return'))
 }
 
+// One compact checkpoint per swimmer, no frame history.
+const health85={repairs:0,last:'None',faults:0,heap:0,bytes:null,quota:false,at:0,lost:false,stop:false,frames:0};
+const core85=['h','tilt','roll','omega','speed','glide','beat','flowWork','fluke','fin49','rudder','curve','scull','pitchRate','paddle'];
+function finite85(a,bound=1e8){
+ if(!a)return true;
+ for(let i=0;i<a.length;i++)if(!Number.isFinite(a[i])||abs(a[i])>bound)return false;
+ return true
+}
+function repaired85(label){
+ health85.repairs++;health85.last=label+' · '+stamp74(clock);
+ if(health85.repairs===1)notice('Recovered automatically · '+label)
+}
+function checkpoint85(f){
+ const b=f.brain84;
+ f.safe85={p:f.p.slice(),pose:core85.map(k=>Number.isFinite(f[k])?f[k]:0),w:b.w.slice(),time:clock}
+}
+function guard85(f,deep=false){
+ if(!f.safe85)checkpoint85(f);
+ const s=f.safe85,b=f.brain84;
+ let bad=!finite85(f.p,30)||!Number.isFinite(f.h+f.speed+f.tilt+f.roll+f.omega+f.beat+f.flowWork+f.fluke+f.rudder+f.curve);
+ if(bad){
+  f.p=s.p.slice();core85.forEach((k,i)=>f[k]=s.pose[i]);
+  f.prevX=f.p[0];f.prevY=f.p[1];f.prevZ=f.p[2];f.speed=.05;f.omega=0;
+  f.carry49.fill(0);f.vel49.fill(0);f.glide59.fill(0);f.offset59.fill(0);
+  f.depth71.v=0;f.target=f.p.slice();f.next=clock;
+  repaired85('Swimming pose')
+ }
+ if(!deep&&!bad)return;
+ for(const a of [f.rays57,f.rate57,f.force57,f.wash69,f.fins65,f.rate65,f.open66,f.fan69,f.carry49,f.vel49,f.glide59,f.offset59]){
+  if(!finite85(a)){a.fill(0);repaired85('Fin or motion buffer')}
+ }
+ if(!finite85(b.w,2)||!finite85(b.gain,1.01)||!finite85(b.x)||!finite85(b.h)||!finite85(b.y)){
+  b.w.set(finite85(s.w,2)?s.w:brain84(f).w);
+  b.gain.fill(0);b.x.fill(0);b.h.fill(0);b.y.fill(0);b.active=false;
+  repaired85('Motor network')
+ }
+ if(!finite85(f.style83.w)||!Number.isFinite(f.style83.trim)){f.style83.w.fill(0);f.style83.trim=0;repaired85('Swimming trim')}
+ if(!Number.isFinite(f.cruise68.cost))f.cruise68.cost=1;
+ if(clock-s.time>=1&&!bad)checkpoint85(f)
+}
+function scan85(){
+ for(const f of school)guard85(f,true);
+ const st=water83.stats;
+ if(!Number.isFinite(st.peak+st.residual)||st.peak>.45||st.residual>1){
+  wake81.reset();water83.reset();repaired85('Current field')
+ }
+ if(!finite85(surface)||!finite85(priorSurface)){
+  surface.fill(0);priorSurface.fill(0);waterDirty=true;repaired85('Surface waves')
+ }
+}
+function storage85(){
+ try{
+  let size=0;
+  for(let i=0;i<localStorage.length;i++){
+   let key=localStorage.key(i);
+   if(key&&key.startsWith('aq'))size+=2*(key.length+(localStorage.getItem(key)||'').length)
+  }
+  health85.bytes=size
+ }catch{health85.bytes=null}
+}
+function report85(){
+ const s=health85,st=water83.stats;
+ const heap=performance.memory?.usedJSHeapSize;
+ if(heap)s.heap=max(s.heap,heap);
+ return [gl?'WebGL 2':'Lite',Math.round(fps)+' fps · '+cv.width+' × '+cv.height,
+ 'Simulation '+stamp74(clock)+' · '+school.length+' fish',
+ 'Water '+st.hz+' Hz · '+st.refined+' refined cells',
+ 'Pressure residual '+st.residual.toFixed(4),
+ heap?'JS heap '+(heap/1048576).toFixed(1)+' MB · peak '+(s.heap/1048576).toFixed(1):'JS heap unavailable in this browser',
+ s.bytes===null?'Local storage unavailable':'Local saves ≈ '+(s.bytes/1048576).toFixed(2)+' MB',
+ s.quota||err74?'Save failed · Export a backup':s.bytes>4000000?'Storage growing · Export a backup':'',
+ 'Repairs '+s.repairs+' · Frame errors '+s.faults,'Last event · '+s.last].filter(Boolean).join('\n')
+}
 function draw(now){
+ if(health85.stop||health85.lost)return;
+ try{
+  if(now>=health85.at){
+   health85.at=now+2000;scan85();
+   if(performance.memory?.usedJSHeapSize)health85.heap=max(health85.heap,performance.memory.usedJSHeapSize);
+   if(!panel.hidden&&$('#health85'))$('#health85').textContent=report85()
+  }
+  frame85(now)
+ }catch(error){
+  console.error(error);
+  const s=health85;s.faults++;s.last=String(error.message||error).slice(0,120);
+  if(s.faults<=2){
+   preset85(0,false);scan85();prior=0;notice('Switched to Economy after a rendering error');requestAnimationFrame(draw)
+  }else{
+   s.stop=true;live44=false;document.body.classList.remove('broadcast44');
+   openPanel('Aquarium paused','<p id="reason85"></p><button id="resume85">Retry in Economy</button>');
+   $('#reason85').textContent=s.last;
+   button('resume85',()=>{closePanel();preset85(0,false);s.stop=false;prior=0;requestAnimationFrame(draw)})
+  }
+ }
+}
+function frame85(now){
  if(work77){prior=now;try{work77.frame(now)}catch(err){console.error(err);work77.fail()}requestAnimationFrame(draw);return}
  if(document.hidden||now<=prior){requestAnimationFrame(draw);return}
  if(tvEco&&now-prior<31){requestAnimationFrame(draw);return}
@@ -9082,7 +9246,7 @@ function draw(now){
  monitor44(now,prior?now-prior:0);paceFrame(now,now-prior);let real75=prior?clamp((now-prior)*.001,0,2):0,dt=clamp((now-prior)*.001,0,.06);prior=now;
  if(!paused)advance83(real75);else lag83=active83=0;waterLight();
  if(capture73)prepare73();camera(dt);if(soundscape)placeSound(soundscape,audio.currentTime);if(ctx)liteFrame();else{rayFrame();beginLens44(dt);gl.uniform3f(u('garden74'),log74?1-Math.exp(-log74.t/864000):0,log74&&season74?sin(log74.t*T/10368000):0,0);gl.uniform3f(u('paint73'),art73.m,art73.v[1]/100,art73.v[0]/100);uploadTrail44();gl.clearColor(.012,.034,.042,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
- gl.uniform3f(u('ecoView75'),on75?1:0,opacity75*.01,0);num('glassDetail',fineGlass?1:0);vec('plume',plume);num('reflectPower',reflectPower);num('hoodPower',hoodPower);num('t',clock);num('side',mirror?7.6:-7.6);
+ gl.uniform3f(u('ecoView75'),on75?1:0,opacity75*.01,0);num('glassDetail',fineGlass?1:0);vec('plume',plume);num('reflectPower',reflectPower);num('hoodPower',hoodPower);num('river85',ribbon85?1:0);num('floorLight85',floor85/100);num('t',clock);num('side',mirror?7.6:-7.6);
  vec('light',lampRGB);
  gl.uniform4fv(u('hollows45[0]'),pits45);groundTexture();uploadLeaves();prepareParticles();
  for(let f of school){
@@ -9171,6 +9335,7 @@ function draw(now){
  if(!line.hidden){let label=f.name+' · '+(f.state||f.action||'Exploring');if(line.textContent!==label)line.textContent=label}
  }
  }
+ if(!panel.hidden&&school[selected]&&now>=nextNet85){nextNet85=now+165;showNet85(school[selected])}
  if(!panel.hidden&&now>refresh84&&$('#observed84')&&school[selected]){refresh84=now+1000;$('#observed84').innerHTML=observation84(school[selected])}
  if(!panel.hidden&&$('#state')&&now-stateTick>300){stateTick=now;
  for(let key of ['sift','leaf','glass'])if($('#'+key)?.dataset.wait&&(key==='sift'?sifter:grazer&&grazer.graze.glass===(key==='glass'))){$('#'+key).click();requestAnimationFrame(draw);return}
@@ -9188,7 +9353,7 @@ let airMesh,ringMesh;function build(key){stop76();last76=null;stamp76=0;archive4
  buildBed();oval([0,0,0],[1,.77,.91],bedTint,18,6);gritMesh=pack();
  oval([0,0,0],[1,.72,1],bedTint,19,8);siltMesh=pack();
  oval([0,0,0],[1,1,1],rgb('705239'),18,6);poopMesh=pack();
- wasteRand=rng(seed^48753);nextWaste=32+wasteRand()*63;moved=false;buildLife();if(gl)load77();label77()}
+ wasteRand=rng(seed^48753);nextWaste=32+wasteRand()*63;moved=false;buildLife();for(const f of school)checkpoint85(f);if(gl)load77();label77()}
 let hideTimer,messageTimer;
 function wake(){if(live44)return;document.body.classList.remove('away');clearTimeout(hideTimer);if(panel.hidden)hideTimer=setTimeout(()=>document.body.classList.add('away'),cinema?1300:4200)}
 function notice(s){if(live44)return;wake();toast.textContent=s;toast.style.opacity=1;clearTimeout(messageTimer);messageTimer=setTimeout(()=>toast.style.opacity=0,3100)}
@@ -9196,7 +9361,53 @@ function closePanel(){airRequest=false;siftRequest=false;grazeRequest="";panel.h
 function openPanel(h,html){airRequest=false;panel.hidden=false;wake();toast.style.opacity=0;panel.innerHTML='<button class="close" aria-label="Close">×</button><h2>'+h+'</h2>'+html;$('.close').onclick=closePanel}
 function button(k,fn){$('#'+k).onclick=fn}
 function options(list,n){return list.map((s,i)=>'<option '+(i===n?'selected':'')+' value="'+i+'">'+s+'</option>').join('')}
-let refresh84=0;
+let refresh84=0,nextNet85=0;
+function character85(f){
+ const b=f.brain84,rows=b.bins.slice(-5),period=rows.length;
+ let active=0,free=0;
+ for(let a of rows){active+=a[0];free+=a[3]}
+ const checks=b.attempt.reduce((x,y)=>x+y,0),finds=b.success.reduce((x,y)=>x+y,0);
+ let title='Getting acquainted',body='Waiting for a full minute and at least 20 seconds of movement.';
+ if(period&&active>=20){
+  const pc=100*free/active;
+  title=pc>=22?'Frequent glider':pc>=8?'Stroke and glide':'Steady paddler';
+  body='Over the last '+period+(period===1?' minute':' minutes')+', '+esc74(f.name)+' coasted for '+pc.toFixed(1)+'% of measured swimming time.';
+  if(checks>=3)body+=' Since observation began, '+finds+' of '+checks+' completed investigations led to a find.';
+  if(b.trained>=10){
+   const n=f.style83.w[1]*100;
+   if(abs(n)>=.15)body+=' Learned trim '+(n>0?'adds':'removes')+' up to '+abs(n).toFixed(1)+' points of thrust gain per unit of current load.'
+  }
+ }
+ return '<div id="profile85"><b>'+title+'</b><div>'+body+'</div></div>'
+}
+function network85(f){
+ const b=f.brain84,colour=v=>v<0?'#ffbb83':'#83efd3';
+ let wires='',dots='',texts='';
+ const labels=['Speed error','Water load','Turn','Yaw rate','Braking','Fin effort'];
+ const ys=j=>17+22*j;
+ function dot(x,y,v){
+  dots+='<circle cx="'+x+'" cy="'+y+'" r="5" stroke="'+colour(v)+'" fill="#08202b"/><circle cx="'+x+'" cy="'+y+'" r="'+(1+3.4*min(1,abs(v)))+'" fill="'+colour(v)+'"/>'
+ }
+ function link(x,y,X,Y,v){
+  wires+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+colour(v)+'" stroke-opacity="'+min(.85,.07+abs(v)*1.8)+'" stroke-width="'+(.65+min(1.4,abs(v)*3))+'"/>'
+ }
+ for(let i=0;i<6;i++){
+  dot(72,ys(i),b.x[i]);dot(150,ys(i),b.h[i]);
+  texts+='<text x="1" y="'+(ys(i)+3)+'">'+labels[i]+'</text>';
+  for(let j=0;j<6;j++)link(72,ys(j),150,ys(i),b.w[i*7+j]);
+  for(let j=0;j<3;j++)link(150,ys(i),224,28+j*44,b.w[42+7*j+i])
+ }
+ for(let i=0;i<3;i++){
+  const y=28+44*i,v=b.gain[i]*(i===0?8.5:9);
+  dot(224,y,b.y[i]);
+  texts+='<text x="235" y="'+(y-2)+'">'+['Thrust','Steering','Brake'][i]+'</text><text x="235" y="'+(y+11)+'" fill="'+colour(v)+'">'+(v>0?'+':'')+v.toFixed(2)+' pt</text>'
+ }
+ return '<small>'+ (b.used85&&b.active?'Latest signals':b.used85?'Last sampled signals':'Waiting for a clear swim')+' · '+stamp74(b.trained)+' practised</small><svg role="img" aria-label="Six inputs, six hidden neurons and three motor outputs" viewBox="0 0 296 144" font-size="10.6" font-family="system-ui" fill="#d8f6ef">'+wires+dots+texts+'</svg><small>Mint is positive, amber is negative. Larger dots show stronger signals. Lines show connection weights. Numbers show smoothed adjustments in gain points. Safety limits still apply.</small>'
+}
+function showNet85(f){
+ const box=$('#net85');
+ if(box&&$('#brainView85')?.open)box.innerHTML=network85(f)
+}
 function observation84(f){
  const b=f.brain84,rows=b.bins.slice(-5),now=[0,0,0,0],base=b.baseline;
  for(const r of rows)for(let k=0;k<4;k++)now[k]+=r[k];
@@ -9217,7 +9428,7 @@ function observation84(f){
   const value=data[i],bar=value==null?2:max(3,Math.round(50*value/scale));
   return '<span style="height:'+bar+'px;background:'+(value==null?'#366069':i===data.length-1?'#ffd89b':'#76d9c1')+';border-radius:3px 3px 0 0"></span>'
  }).join('');
- return '<div class="age74"><b>'+stamp74(b.time)+'</b> observed<br>'+stamp74(b.trained)+' of motor practice</div>'+
+ return character85(f)+'<div class="age74"><b>'+stamp74(b.time)+'</b> observed<br>'+stamp74(b.trained)+' of motor practice</div>'+
  '<h3>Swimming effort</h3><small>Relative effort per distance · one bar per completed minute</small>'+
  '<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:56px;margin:6px 0">'+plot+'</div>'+
  '<small>'+(data.length?'Last '+data.length+' min · gold marks the latest reading':'Collecting the first minute…')+'</small>'+
@@ -9232,8 +9443,8 @@ function observation84(f){
 }
 function show84(i){
  selected=i;
- openPanel('Observation log','<section id="j74"><label for="subject84">Individual fish</label><select id="subject84">'+options(school.map(f=>esc74(f.name+' · '+breed50(f))),i)+'</select><div id="observed84"></div><details><summary>How to read the log</summary><small>The clock counts simulated time. Effort and coasting cover the last five completed minutes, or fewer while the log fills. Resting and feeding visits are excluded. Lower effort per distance can reflect currents, activity or practice. These are simulation estimates. The graph rescales as readings arrive. Swimming memory saves this log.</small></details><div class="row"><button id="back84">Back to fish</button><button id="save84">Export data</button></div></section>');
- panel.scrollTop=0;$('#observed84').innerHTML=observation84(school[i]);
+ openPanel('Observation log','<section id="j74"><label for="subject84">Individual fish</label><select id="subject84">'+options(school.map(f=>esc74(f.name+' · '+breed50(f))),i)+'</select><details id="brainView85"><summary>Swimming network · 6 → 6 → 3</summary><div id="net85"></div></details><div id="observed84"></div><details><summary>How to read the log</summary><small>The clock counts simulated time. Effort and coasting cover the last five completed minutes, or fewer while the log fills. Resting and feeding visits are excluded. Lower effort per distance can reflect currents, activity or practice. These are simulation estimates. The graph rescales as readings arrive. Swimming memory saves this log.</small></details><div class="row"><button id="back84">Back to fish</button><button id="save84">Export data</button></div></section>');
+ $('#brainView85').ontoggle=()=>showNet85(school[i]);panel.scrollTop=0;$('#observed84').innerHTML=observation84(school[i]);
  $('#subject84').onchange=e=>show84(+e.target.value);
  button('back84',()=>meet(i));
  button('save84',()=>{
@@ -9494,8 +9705,45 @@ function sound(){
  }catch(err){if(audio)audio.close();audio=soundscape=null;notice('Stereo audio is unavailable in this browser')}
 }
 $('#rate').hidden=!showRate;
+let ribbon85=read('ribbon85')==='on',floor85=clamp(Number(read('floor85')??85)||0,0,125);
+const modes85=['Economy','Balanced','High','Ultra'];
+function preset85(i,persist=true){
+ quality=i;tvEco=i===0;adaptive=true;renderScale=1;level45=slow45=good45=headroom=0;
+ fineGlass=i>=2;longPaths=i>=2;mirrorDetails=i>=2;underWater=i>=1;liveShadows=i>=1;rearGlass=i>=1;
+ waterDirty=true;lastResize=performance.now();resize();
+ if(persist){
+  save('res85',i);save('autoScale','on');
+  for(const [key,v] of Object.entries({tvEco,fineGlass,longPaths,mirrorDetails,underWater,liveShadows,rearGlass}))save(key,v?'on':'off')
+ }
+}
+function tools85(){
+ const preset=gl?'<label for="preset85">Performance preset</label><select id="preset85">'+options([...modes85,'Custom'],4)+'</select><small id="choice85"></small>':'';
+ const ground=gl?'<details><summary>Gravel and water light</summary><label for="floor85">Moving highlights on gravel · <output id="shine85">'+floor85+'%</output></label><input style="width:100%;padding:0;accent-color:#95efd6" id="floor85" type="range" min="0" max="125" value="'+floor85+'">'+(gardenOn?'<label><input id="ribbon85" type="checkbox"> Pale gravel path</label>':'')+'</details>':'';
+ $('#tools85').innerHTML=preset+ground+'<details><summary>Session health</summary><pre id="health85"></pre></details><button id="guide85">Opening guide</button>';
+ storage85();$('#health85').textContent=report85();
+ button('guide85',()=>{closePanel();welcome85(true)});
+ if(!gl)return;
+ let i=modes85.findIndex((_,k)=>quality===k&&adaptive&&tvEco===(k===0)&&[fineGlass,longPaths,mirrorDetails].every(v=>v===(k>=2))&&[liveShadows,underWater,rearGlass].every(v=>v===(k>=1)));
+ $('#preset85').selectedIndex=i<0?4:i;
+ $('#choice85').textContent=['960 px · lighter effects and a 30 fps cap','1680 px · live shadows and surface reflections','2560 px · detailed reflections and soft light','3840 px · highest shadow detail','Your current mix of graphics options'][i<0?4:i];
+ $('#preset85').onchange=e=>{let k=+e.target.value;if(k<4){preset85(k);settings();panel.scrollTop=0}};
+ $('#floor85').oninput=e=>{floor85=+e.target.value;$('#shine85').textContent=floor85+'%';save('floor85',floor85)};
+ if(gardenOn)$('#ribbon85').onchange=e=>{ribbon85=e.target.checked;save('ribbon85',ribbon85?'on':'off')};
+ if(gardenOn)$('#ribbon85').checked=ribbon85
+}
+function welcome85(force=false){
+ const dialog=$('#welcome85');
+ if(!dialog?.showModal||!force&&read('entered85')==='yes')return;
+ const pick=max(0,school.findIndex(f=>f.moor)),fish=school[pick];
+ $('#greet85').textContent='Watch '+fish.name+' for a while. Notice who follows when food lands, then open the observation log to see what each fish has been practising.';
+ $('#lite85').textContent=gl?'':'Lite view · Enable WebGL 2 for full detail.';
+ function enter(study){dialog.close();save('entered85','yes');wake();if(study)meet(pick)}
+ button('enter85',()=>enter(false));button('study85',()=>enter(true));
+ dialog.oncancel=e=>{e.preventDefault();enter(false)};
+ dialog.showModal()
+}
 function settings(){
- openPanel(ctx?'Viewing options · Lite':'Viewing options','<label class="feng50"><span>Feng Shui mode<small>3 fantails, 2 orandas, 2 ranchus,<br>1 golden telescope and 1 black moor<br>Switching restarts this tank.</small></span><input id="feng50" type="checkbox" role="switch"></label>'+(feng50?`<div style="border:1px solid #ba965580;border-radius:14px;padding:12px;margin:10px 0;background:#152d2d">
+ openPanel(ctx?'Viewing options · Lite':'Viewing options','<div id="tools85"></div><label class="feng50"><span>Feng Shui mode<small>3 fantails, 2 orandas, 2 ranchus,<br>1 golden telescope and 1 black moor<br>Switching restarts this tank.</small></span><input id="feng50" type="checkbox" role="switch"></label>'+(feng50?`<div style="border:1px solid #ba965580;border-radius:14px;padding:12px;margin:10px 0;background:#152d2d">
 <strong style="color:#f1d494">山水 &nbsp; Mountains and water</strong>
 <label for="land60">Landscape</label><select id="land60"><option>Classic garden</option><option>Jade peaks</option><option>Golden shallows</option><option>Violet ridge</option></select>
 <label for="orn60">Ornament</label><select id="orn60"><option>Natural scenery only</option><option>Stone lantern</option><option>Three-tier pagoda</option></select>
@@ -9505,7 +9753,7 @@ function settings(){
 <small>Symbolic virtual dimensions using a 42.9 cm ruler. This changes the scale label only. Choose a tank depth below to change the geometry.</small>
 <button class="mint" id="garden60" style="width:100%;margin-top:10px">Apply garden</button>
 <small>Restarts this tank with the same fish. Shuffle the scenery layout below for a new arrangement.</small></div>`:'')+'<label for="depth46">Tank depth · front to back</label><select id="depth46"><option value="1">1× · Original</option><option value="2">2× · Deep</option><option value="3">3× · Extra deep</option></select><small>Changing depth restarts the same aquarium code.</small><div id="scenery48"><label for="plants48">Plants <output id="pc48" for="plants48"></output></label><input type="range" id="plants48" min="0" step="1"><label for="rocks48">Rocks <output id="rc48" for="rocks48"></output></label><input type="range" id="rocks48" min="0" step="1"><div class="row"><button id="all48">Restore all</button><button class="mint" id="apply48">Apply counts</button></div><small>Applying restarts this tank. Counts are saved for this depth. Fish and driftwood stay the same.</small></div><label for="layout47">Scenery layout</label><div class="row" style="align-items:center"><input type="number" min="1" max="999999" id="layout47" style="width:6em" value="'+layout47+'"><button id="apply47">Load</button><button class="mint" id="shuffle47">Shuffle</button></div><small style="display:block;margin:6px 0 15px">Restarts this tank with the same fish, plants, rocks and driftwood. Save the layout number with your tank code and depth.</small><div class="row"><button id="wild" class="mint">'+(showFilm?'Stop camera':'Wildlife camera')+'</button><button id="snail">Watch a snail</button></div><div class="row"><button id="audio" aria-pressed="'+waterOn79+'">'+(waterOn79?'Mute stereo':'Stereo water sound')+'</button><button id="pause">'+(paused?'Resume':'Pause fish')+'</button></div><div id="studio44"></div><p><label><input type="checkbox" id="ecoTV"> TV saver · 30 fps target, up to 1440 px wide</label><br><small>Reduces secondary reflections. Drag to take over the camera.</small></p><label for="autoFeed">Automatic feeding</label><select id="autoFeed">'+mealIntervals.map(m=>'<option value="'+m+'">'+(m?'Every '+m+(m===1?' minute':' minutes'):'Off')+'</option>').join('')+'</select><small id="mealTime"></small><p><small>Feed restarts the countdown. Pausing or hiding the tank stops the clock.</small></p><label for="density">Planting · changing this restarts the tank</label><select id="density">'+options(['Open water','Planted islands','Original garden','Lush garden'],planting)+'</select><label for="lamp">Aquarium light</label><select id="lamp">'+options(['Clear daylight','Golden hour','Moonlight','Slow light cycle'],lit)+'</select><label for="ripples">Water movement</label><select id="ripples"><option value="0">Quiet</option><option value="1">Natural</option><option value="2">Lively</option></select><label for="flex64">Plant flexibility <output id="flexValue64"></output></label><input type="range" id="flex64" min="0" max="300" step="5"><small>Nearby tail strokes bend the leaves. Direct contact still moves them at 0%.</small><label for="drift64">Distant fish sway <output id="driftValue64"></output></label><input id="drift64" type="range" min="0" max="300" step="5"><small>Slow currents from fish swimming farther away. Set to 0% for just local wakes and the tank’s usual circulation.</small><label for="wake63">Fish wakes <output id="wakeValue63"></output></label><input type="range" id="wake63" min="0" max="200" step="5"><small>100% is natural. Set to zero to keep just bubbles, feeding and surface contact.</small><label for="res">Resolution cap</label><select id="res">'+options(['Eco · 960 px','Balanced · 1680 px','High · 2560 px','Ultra · 3840 px'],quality)+'</select>'+(gl?'<p><label><input type="checkbox" id="autoScale"> Adjust resolution and effects for smoother motion</label></p>':'')+'<div style="margin-top:14px"><label for="reflectPower">Reflection strength</label><output id="reflectValue" for="reflectPower"></output><input type="range" id="reflectPower" min="0" max="100" step="1"><div id="reflectStops"><button id="noReflect">Off</button><button id="naturalReflect">Natural</button><button id="fullReflect">Mirror</button></div></div><p><label><input type="checkbox" id="rearGlass"> Rear glass reflections</label></p><p><label><input type="checkbox" id="underWater"> Reflections under the water surface</label></p><p><label><input type="checkbox" id="mirrorDetails"> Water and gravel reflections</label></p>'+(gl?'<p><label><input type="checkbox" id="liveShadows"> Dynamic shadows · Balanced or higher</label></p><p><label><input type="checkbox" id="fineGlass"> Fine glass details</label></p><p><label><input type="checkbox" id="longPaths"> Extra reflections at 50% or higher</label><br><small>Extra bounces and secondary fish images use Balanced quality or higher.</small></p>':'')+'<p><label><input type="checkbox" id="showRate"> Show frame rate</label><br><small id="liveRate"></small></p><button id="corner" style="width:100%;margin-top:8px">Corner view</button><div class="row"><button id="home">Reset view</button><button id="saves">Tank codes</button></div><p>Drag to orbit. Shift-drag or right-drag to pan. Scroll or pinch to zoom.</p><small>W wildlife camera · F full screen · R reset · Space pause · Esc close<br>Controls fade when idle. Move or tap to restore.</small>');
- studio44();
+ studio44();tools85();
  $('#feng50').checked=feng50;
  if(feng50){
   const a=$('#land60'),b=$('#orn60'),c=$('#measure60');
@@ -9563,6 +9811,9 @@ function settings(){
  if(gl){$('#autoScale').checked=adaptive;$('#autoScale').onchange=e=>{
  adaptive=e.target.checked;slow45=good45=level45=0;waterDirty=true;save('autoScale',adaptive?'on':'off');renderScale=1;resize();lastResize=performance.now()
  }}
+ for(const id of ['res','ecoTV','autoScale','liveShadows','fineGlass','longPaths','rearGlass','underWater','mirrorDetails']){
+ const input=$('#'+id);if(input&&gl)input.addEventListener('change',()=>{$('#preset85').selectedIndex=4;$('#choice85').textContent='Your current mix of graphics options'})
+ }
  $('#liveRate').textContent=(fps?Math.round(fps)+' fps · ':'')+cv.width+' × '+cv.height;
  const slider=$('#reflectPower');
  function setReflection(value){
@@ -9604,7 +9855,7 @@ function settings(){
  control.insertAdjacentHTML('afterend','<label for="soundLevel">Water volume · <span id="soundValue">'+soundLevel+'%</span></label><input id="soundLevel" type="range" min="0" max="100" value="'+soundLevel+'" style="width:100%"><small>Filter hum and bubbles follow the camera in stereo.</small>');
  $('#soundLevel').oninput=e=>{soundLevel=+e.target.value;$('#soundValue').textContent=soundLevel+'%';save('volume43',String(soundLevel));if(soundscape)setMix(soundscape,audio.currentTime)}
  }
- $('#lamp').onchange=e=>{lit=+e.target.value;save(feng50?'goldLamp50':'standardLamp50',lit)};$('#res').onchange=e=>{quality=+e.target.value;waterDirty=true;renderScale=1;lastResize=performance.now();resize()};button('audio',()=>{
+ $('#lamp').onchange=e=>{lit=+e.target.value;save(feng50?'goldLamp50':'standardLamp50',lit)};$('#res').onchange=e=>{quality=+e.target.value;save('res85',quality);waterDirty=true;renderScale=1;lastResize=performance.now();resize()};button('audio',()=>{
  waterOn79=!waterOn79;save('waterOn79',waterOn79?'1':'0');
  if(waterOn79){if(!soundLevel){soundLevel=42;save('volume43','42')}startWater79();if(!audio){waterOn79=false;notice('Stereo audio unavailable')}}
  else if(audio)sound();
@@ -9625,7 +9876,7 @@ document.onfullscreenchange=()=>{$('#full').textContent=document.fullscreenEleme
 window.addEventListener("pagehide",archive44);
 document.onvisibilitychange=()=>{stamp76=0;if(document.hidden)archive44();if(soundscape)setMix(soundscape,audio.currentTime);epoch=0;prior=performance.now();keep()};
 button('full',async()=>{closePanel();if(cinema)return theater();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{theater()}})
-document.onkeydown=e=>{if(work77){work77.keys(e);return}
+document.onkeydown=e=>{if($('#welcome85')?.open)return;if(work77){work77.keys(e);return}
  if(live44){if(!e.repeat&&(e.key==='Escape'||e.key.toLowerCase()==='b'))broadcast44(false);return}
  if(!e.repeat&&e.key.toLowerCase()==='b'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){broadcast44(true);return}
  wake();if(e.key==='Escape'){if(cinema)theater();closePanel()}if(/INPUT|SELECT/.test(e.target.tagName)||e.target.tagName==='BUTTON'&&e.code==='Space')return;
@@ -9655,8 +9906,8 @@ document.onpointermove=e=>{wake();if(!pointers.has(e.pointerId))return;
  else{yaw=clamp(yaw-x*.005,-1.34,1.34);pitch=clamp(pitch+y*.004,-.49,.72)}}
  pointers.set(e.pointerId,p)};
 cv.onpointercancel=e=>pointers.delete(e.pointerId);cv.onpointerup=e=>{if(live44||!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(!tap||!eye)return;let best=1,idx=-1;for(let f of school)for(let face of panes()){let spot=through(f.p,face);if(!spot)continue;let [x,y,z]=project(spot),d=hypot(x-e.clientX,y-e.clientY)/max(23,innerHeight*f.size*.6/z);if(z>0&&d<best){best=d;idx=f.i}}if(idx>=0)meet(idx)};
-cv.onwebglcontextlost=e=>{e.preventDefault();save('restore',code);notice('Graphics paused · Restoring tank')};
+cv.onwebglcontextlost=e=>{e.preventDefault();health85.lost=true;archive44();save('restore',code);notice('Graphics paused · Restoring tank')};
 cv.onwebglcontextrestored=()=>location.reload();
-lit=Number(read(feng50?'goldLamp50':'standardLamp50')??(feng50?1:0));header50();let key=read('restore')||(rememberTank&&enabled74&&read('last74'));save('restore','');build(key&&key.length===6&&[...key].every(c=>alphabet.includes(c))?key:newCode());wake();if(ctx)notice('Lite mode · Enable WebGL 2 for full detail');requestAnimationFrame(draw);
-startWater79();
+quality=clamp(Number(read('res85')??1)|0,0,3);resize();lit=Number(read(feng50?'goldLamp50':'standardLamp50')??(feng50?1:0));header50();let key=read('restore')||(rememberTank&&enabled74&&read('last74'));save('restore','');build(key&&key.length===6&&[...key].every(c=>alphabet.includes(c))?key:newCode());wake();if(ctx)notice('Lite mode · Enable WebGL 2 for full detail');requestAnimationFrame(draw);
+startWater79();welcome85();
 </script></html>
